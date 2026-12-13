@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { profile } from "../data/archiveData";
 import absoluteCinemaSvg from "../assets/Absolute Cinema.svg";
-import SiteFooter from "../components/SiteFooter";
+import HumanFooterConnect from "../components/home/HumanFooterConnect";
 
 // Preserved from Madhu's existing EmailJS setup
 const EMAILJS_PUBLIC_KEY = "4redalHgblELDY_nR";
@@ -76,17 +76,17 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="paper-grain min-h-screen text-ink">
-      <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-20">
-        <div className="flex items-center justify-between border-b border-ink/12 pb-4 font-mono text-[11px] uppercase tracking-widest text-ink-muted">
+      <div className="reel-cream-paper min-h-screen text-espresso">
+      <main className="mx-auto max-w-6xl px-6 sm:px-10 pt-10 sm:pt-14 pb-20">
+        <div className="flex items-center justify-between border-b border-espresso/12 pb-4 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-espresso-muted">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 hover:text-vermilion transition-colors"
+            className="inline-flex items-center gap-1.5 hover:text-terracotta transition-colors"
           >
             <ArrowLeft className="size-3.5" />
-            <span>Back to Archive</span>
+            <span>Back Home</span>
           </Link>
-          <span>Contact · Ridiculously Easy</span>
+          <span>Contact</span>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -283,8 +283,8 @@ export default function ContactPage() {
                     {status.type === "sending" ? "Sending note..." : "Send note"}
                   </span>
                 </button>
-                <span className="font-mono text-[11px] text-ink-muted">
-                  Based in India (IST) · Replies within 24h
+                <span className="font-sans text-[11px] text-ink-muted">
+                  Replies within 24h
                 </span>
               </div>
             </form>
@@ -292,7 +292,7 @@ export default function ContactPage() {
         </div>
       </main>
 
-      <SiteFooter />
+      <HumanFooterConnect />
     </div>
   );
 }

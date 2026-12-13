@@ -1,231 +1,261 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "../../data/projects";
 
-const MADHUUX_META = {
-  ledger: {
-    eyebrow: "01 / PRODUCT DESIGN · LEDGER WORKFLOWS",
-    hook: "Accounts in context.",
-  },
-  "supertuff-menus": {
-    eyebrow: "02 / E-COMMERCE · SHOPIFY",
-    hook: "Made to last.",
-  },
-  helpi: {
-    eyebrow: "03 / SERVICE PRODUCT · MULTI-ROLE UX",
-    hook: "Everyday, connected.",
-  },
-  axlr8: {
-    eyebrow: "04 / MOBILE APP · CONCEPT",
-    hook: "Beyond race day.",
-  },
-};
-
 /**
- * Products / Selected Work Section
- * Blends the exact editorial typography & left director spine of `madhuux.vercel.app/projects`
- * ("Different questions. Considered answers.") with the asymmetric Golden-Ratio (1.618fr : 1fr)
- * multi-tile contact-sheet grid from the zip inspiration (#4).
+ * Abstract Architectural Mosaic Selected Work Section
+ * - Stepped 9-tile architectural constellation with XLR8 as Flagship #01
+ * - Features all 4 authentic case studies (XLR8, SuperTuff Menus, HELPI, Ledger)
+ *   paired with untouched detail fragments from MadhuB76/Designer
+ * - Strictly 2 fonts (Cabin Sketch + Plus Jakarta Sans), zero italics, zero years
  */
 export default function MadhuProductsSection() {
-  const orderedIds = ["ledger", "supertuff-menus", "helpi", "axlr8"];
-  const featured = orderedIds
-    .map((id) => projects.find((p) => p.id === id))
-    .filter(Boolean);
+  const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
+  const [hoveredId, setHoveredId] = useState(null);
+
+  const activeProject = (hoveredId && byId[hoveredId]) || byId.xlr8 || projects[0];
+
+  // Stepped asymmetric mosaic tiles — explicit col-start / col-end + items-start guarantees crisp 14px gutters
+  const mosaicTiles = [
+    // Row 1 (top stepped cluster: columns 3..10)
+    {
+      key: "supertuff-hero",
+      projectId: "supertuffmenus",
+      img: byId.supertuffmenus?.image,
+      isPrimary: true,
+      gridClass: "lg:col-start-3 lg:col-end-6 lg:row-start-1 aspect-[4/3]",
+    },
+    {
+      key: "ledger-hero",
+      projectId: "ledger",
+      img: byId.ledger?.image,
+      isPrimary: true,
+      gridClass: "lg:col-start-6 lg:col-end-9 lg:row-start-1 aspect-[4/3]",
+    },
+    {
+      key: "supertuff-detail",
+      projectId: "supertuffmenus",
+      img: byId.supertuffmenus?.secondaryImages?.[0] || byId.supertuffmenus?.image,
+      isPrimary: false,
+      gridClass: "hidden lg:block lg:col-start-9 lg:col-end-11 lg:row-start-1 self-end aspect-[4/3]",
+    },
+
+    // Row 2 (wide central stepped band — Flagship XLR8 anchored in the grand focal centerpiece!)
+    {
+      key: "ledger-detail-a",
+      projectId: "ledger",
+      img: byId.ledger?.secondaryImages?.[1] || byId.ledger?.image,
+      isPrimary: false,
+      gridClass: "hidden lg:block lg:col-start-1 lg:col-end-3 lg:row-start-2 self-start aspect-square",
+    },
+    {
+      key: "xlr8-detail-a",
+      projectId: "xlr8",
+      img: byId.xlr8?.secondaryImages?.[0] || byId.xlr8?.image,
+      isPrimary: false,
+      gridClass: "hidden lg:block lg:col-start-3 lg:col-end-5 lg:row-start-2 aspect-[4/5]",
+    },
+    {
+      key: "xlr8-hero",
+      projectId: "xlr8",
+      img: byId.xlr8?.image,
+      isPrimary: true,
+      gridClass: "lg:col-start-5 lg:col-end-9 lg:row-start-2 aspect-[4/3]",
+    },
+    {
+      key: "helpi-hero",
+      projectId: "helpi",
+      img: byId.helpi?.image,
+      isPrimary: true,
+      gridClass: "lg:col-start-9 lg:col-end-12 lg:row-start-2 aspect-[4/3]",
+    },
+    {
+      key: "helpi-detail",
+      projectId: "helpi",
+      img: byId.helpi?.secondaryImages?.[1] || byId.helpi?.image,
+      isPrimary: false,
+      gridClass: "hidden lg:block lg:col-start-12 lg:col-end-13 lg:row-start-2 self-start aspect-[1/2]",
+    },
+
+    // Row 3 (bottom stepped anchor fragment: columns 3..4)
+    {
+      key: "xlr8-detail-b",
+      projectId: "xlr8",
+      img: byId.xlr8?.secondaryImages?.[1] || byId.xlr8?.image,
+      isPrimary: false,
+      gridClass: "hidden lg:block lg:col-start-3 lg:col-end-5 lg:row-start-3 aspect-[4/3]",
+    },
+  ];
 
   return (
     <section
       id="selected-work"
       aria-label="Selected work"
-      className="madhu-dark-canvas relative text-cream pb-24 sm:pb-32 overflow-hidden"
+      className="madhu-dark-canvas relative text-cream pb-24 sm:pb-28 overflow-hidden"
     >
-      {/* Director Line Entering Directly From the Timeline Above! */}
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
+        {/* Director Line Entering From The Journey So Far */}
         <div aria-hidden="true" className="flex flex-col items-start pl-1 sm:pl-2">
-          <div className="h-14 sm:h-20 w-[2px] bg-gradient-to-b from-terracotta to-cream/35" />
-          <div className="size-2.5 bg-terracotta" />
+          <div className="h-12 sm:h-16 w-[2.5px] bg-gradient-to-b from-terracotta via-terracotta/70 to-cream/30" />
+          <div className="size-2.5 rounded-full bg-terracotta" />
         </div>
 
-        {/* =================================================================
-            EXACT `madhuux.vercel.app/projects` EDITORIAL HEADER
-           ================================================================= */}
-        <header className="mt-8 pb-14 sm:pb-20 border-b border-cream/10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-cream/45">
-            SELECTED WORK / 01—04
-          </p>
-
-          <h2 className="mt-5 text-4xl sm:text-6xl md:text-7xl tracking-[-0.03em] leading-[1.02]">
-            <span className="block font-sans font-semibold text-cream">
-              Different questions.
-            </span>
-            <span className="block font-serif font-normal text-cream/65 mt-1">
-              Considered answers.
-            </span>
-          </h2>
-
-          <div className="mt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div>
-              <p className="text-base sm:text-lg font-medium text-cream/90">
-                Four projects, connected by curiosity.
-              </p>
-              <p className="mt-1 text-sm sm:text-base text-cream/45">
-                Interfaces, systems, and the thinking behind them.
-              </p>
-            </div>
-
-            <Link
-              to="/work"
-              data-cursor="ALL 05"
-              className="self-start sm:self-auto inline-flex items-center gap-2 rounded-full border border-cream/20 px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-cream/85 hover:border-terracotta hover:bg-terracotta hover:text-white transition-colors"
-            >
-              <span>View All 05 Case Studies</span>
-              <ArrowUpRight className="size-3.5" />
-            </Link>
+        {/* Tucked Minimal Top-Left Gallery Caption */}
+        <header className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.24em] text-terracotta">
+              Selected Work
+            </p>
+            <h2 className="mt-1.5 font-sketch text-3xl sm:text-5xl font-bold uppercase tracking-wide text-cream leading-none">
+              Chaos Turned Into Craft
+            </h2>
+            <p className="mt-2 font-sans text-xs sm:text-sm font-medium text-cream/60 max-w-md">
+              Hover any fragment to trace the work — click to open the full case study.
+            </p>
           </div>
+
+          <Link
+            to="/projects"
+            data-cursor="ALL WORK"
+            className="self-start sm:self-auto inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/5 px-5 py-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-cream hover:border-terracotta hover:bg-terracotta hover:text-white transition-all"
+          >
+            <span>Explore All Projects</span>
+            <ArrowUpRight className="size-3.5" />
+          </Link>
         </header>
 
         {/* =================================================================
-            LEFT DIRECTOR SPINE + GOLDEN-RATIO ASYMMETRIC GRID SHOWCASES
+            STEPPED ABSTRACT ARCHITECTURAL MOSAIC CONSTELLATION
            ================================================================= */}
-        <div className="relative mt-14 sm:mt-20 pl-5 sm:pl-9">
-          {/* Continuous Dotted Director Spine (Just like madhuux.vercel.app/projects!) */}
-          <div
-            aria-hidden="true"
-            className="absolute left-1.5 sm:left-2.5 top-2 bottom-0 w-px border-l border-dashed border-cream/22"
-          />
+        <div
+          className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-3.5 items-start"
+          onMouseLeave={() => setHoveredId(null)}
+        >
+          {mosaicTiles.map((tile, idx) => {
+            const proj = byId[tile.projectId];
+            if (!proj) return null;
+            const isHighlighted = !hoveredId || hoveredId === tile.projectId;
+            const isFocused = hoveredId === tile.projectId;
 
-          <div className="space-y-20 sm:space-y-28">
-            {featured.map((project, idx) => {
-              const meta = MADHUUX_META[project.id] || {
-                eyebrow: `0${idx + 1} / PRODUCT DESIGN`,
-                hook: project.tagline,
-              };
-              const secA = project.secondaryImages?.[0];
-              const secB = project.secondaryImages?.[1];
-              const flipGrid = idx % 2 === 1;
-
-              return (
-                <motion.article
-                  key={project.id}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative"
+            return (
+              <motion.div
+                key={tile.key}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.04,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={`w-full min-w-0 ${tile.gridClass}`}
+              >
+                <Link
+                  to={`/projects/${proj.id}`}
+                  onMouseEnter={() => setHoveredId(proj.id)}
+                  onFocus={() => setHoveredId(proj.id)}
+                  data-cursor={proj.title.toUpperCase()}
+                  className={`group relative block h-full w-full overflow-hidden rounded-[6px] border transition-all duration-300 focus:outline-none ${
+                    isFocused
+                      ? "border-terracotta shadow-[0_14px_36px_rgba(230,80,39,0.22)]"
+                      : "border-cream/15 hover:border-terracotta/70"
+                  } ${isHighlighted ? "opacity-100" : "opacity-35"}`}
                 >
-                  {/* Square Station Node on the Left Director Line */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-5 sm:-left-8 top-1.5 size-2.5 bg-cream"
+                  <img
+                    src={tile.img}
+                    alt={`${proj.title} — ${proj.category}`}
+                    loading="lazy"
+                    decoding="async"
+                    className={`h-full w-full object-cover transition-transform duration-500 ease-out ${
+                      isFocused ? "scale-[1.05]" : "group-hover:scale-[1.04]"
+                    }`}
                   />
 
-                  {/* Top Eyebrow Row (`madhuux.vercel.app` layout) */}
-                  <div className="flex items-center justify-between gap-4 mb-4">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-cream/55">
-                      {meta.eyebrow}
-                    </span>
-                    <Link
-                      to={`/work/${project.id}`}
-                      aria-label={`Open ${project.title} case study`}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-cream/55 hover:text-terracotta transition-colors"
-                    >
-                      <span>{project.year}</span>
-                      <ArrowUpRight className="size-4" />
-                    </Link>
-                  </div>
-
-                  {/* Warm Cream Editorial Mat + Golden Ratio (1.618fr : 1fr) Multi-Tile Grid */}
-                  <Link
-                    to={`/work/${project.id}`}
-                    data-cursor="READ CASE"
-                    className="group block rounded-sm bg-[#E8E2D7] p-2.5 sm:p-4 transition-colors hover:bg-[#F3EFE6] focus:outline-none"
-                  >
+                  {/* High-contrast espresso scrim + crisp corner label on primary project tiles */}
+                  {tile.isPrimary ? (
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#110F0D] via-[#110F0D]/88 to-transparent pt-10 px-3.5 pb-3.5 sm:px-4 sm:pb-4">
+                      <div className="flex items-end justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="block font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-terracotta">
+                            {proj.index} · {proj.isFlagship ? "FLAGSHIP" : proj.category}
+                          </span>
+                          <h3 className="mt-0.5 font-sketch text-xl sm:text-2xl font-bold tracking-wide text-cream leading-tight truncate">
+                            {proj.title}
+                          </h3>
+                        </div>
+                        <span
+                          className={`inline-flex size-7 shrink-0 items-center justify-center rounded-full border transition-all ${
+                            isFocused
+                              ? "border-terracotta bg-terracotta text-white translate-x-0.5 -translate-y-0.5"
+                              : "border-cream/30 bg-espresso/60 text-cream"
+                          }`}
+                        >
+                          <ArrowUpRight className="size-3.5" />
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
                     <div
-                      className={`grid grid-cols-1 gap-2.5 sm:gap-3.5 ${
-                        flipGrid
-                          ? "md:grid-cols-[1fr_1.618fr]"
-                          : "md:grid-cols-[1.618fr_1fr]"
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+                        isFocused
+                          ? "bg-terracotta/12 opacity-100"
+                          : "bg-espresso/20 opacity-45"
+                      }`}
+                    />
+                  )}
+                </Link>
+              </motion.div>
+            );
+          })}
+
+          {/* Tucked Live Project Colophon inside Row 3's Open Negative Space */}
+          <div className="sm:col-span-2 lg:col-start-5 lg:col-end-12 lg:row-start-3 flex flex-col justify-between rounded-[6px] border border-cream/12 bg-cream/[0.03] p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {projects.map((proj) => {
+                  const isActive = activeProject?.id === proj.id;
+                  return (
+                    <Link
+                      key={`pill-${proj.id}`}
+                      to={`/projects/${proj.id}`}
+                      onMouseEnter={() => setHoveredId(proj.id)}
+                      className={`rounded-full px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-wider transition-all ${
+                        isActive
+                          ? "bg-terracotta text-white"
+                          : "bg-cream/10 text-cream/75 hover:bg-cream/20 hover:text-cream"
                       }`}
                     >
-                      {/* Primary Hero UI Tile (1.618 Golden Proportion) */}
-                      <div
-                        className={`overflow-hidden bg-[#171513] aspect-[16/10] ${
-                          flipGrid ? "md:order-2" : "md:order-1"
-                        }`}
-                      >
-                        <img
-                          src={project.image}
-                          alt={`${project.title} — ${project.tagline}`}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                        />
-                      </div>
+                      {proj.index} · {proj.title}
+                    </Link>
+                  );
+                })}
+              </div>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-cream/45">
+                {activeProject?.status}
+              </span>
+            </div>
 
-                      {/* Stacked Secondary Workflow Tiles (1.0 Golden Proportion — Zip #4 Grid Collage!) */}
-                      <div
-                        className={`grid grid-cols-2 md:grid-cols-1 gap-2.5 sm:gap-3.5 ${
-                          flipGrid ? "md:order-1" : "md:order-2"
-                        }`}
-                      >
-                        {secA && (
-                          <div className="overflow-hidden bg-[#171513] aspect-[16/9] md:aspect-auto md:h-full">
-                            <img
-                              src={secA}
-                              alt=""
-                              loading="lazy"
-                              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                            />
-                          </div>
-                        )}
-                        {secB && (
-                          <div className="overflow-hidden bg-[#171513] aspect-[16/9] md:aspect-auto md:h-full">
-                            <img
-                              src={secB}
-                              alt=""
-                              loading="lazy"
-                              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                            />
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </Link>
+            <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-xl">
+                <p className="font-sketch text-2xl sm:text-3xl font-bold text-cream leading-tight">
+                  {activeProject?.title}
+                </p>
+                <p className="mt-1 font-sans text-xs sm:text-sm font-medium leading-relaxed text-cream/70">
+                  {activeProject?.summary}
+                </p>
+              </div>
 
-                  {/* Clean Editorial Caption & Honest Context Row Below Mat */}
-                  <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-12 md:items-baseline">
-                    <div className="md:col-span-5 flex flex-wrap items-baseline gap-3">
-                      <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-cream">
-                        <Link
-                          to={`/work/${project.id}`}
-                          className="hover:text-terracotta transition-colors"
-                        >
-                          {project.title}
-                        </Link>
-                      </h3>
-                      <span className="font-serif italic text-xl sm:text-2xl text-cream/60">
-                        {meta.hook}
-                      </span>
-                    </div>
-
-                    <p className="md:col-span-5 text-xs sm:text-sm leading-relaxed text-cream/55">
-                      {project.whyItsHere}
-                    </p>
-
-                    <div className="md:col-span-2 flex md:justify-end items-center gap-3">
-                      <Link
-                        to={`/work/${project.id}`}
-                        className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-terracotta hover:text-cream transition-colors"
-                      >
-                        <span>Case study</span>
-                        <ArrowUpRight className="size-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                </motion.article>
-              );
-            })}
+              <Link
+                to={`/projects/${activeProject?.id || "xlr8"}`}
+                className="self-start sm:self-auto shrink-0 inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2 font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-espresso hover:bg-terracotta hover:text-white transition-colors"
+              >
+                <span>Open Case Study</span>
+                <ArrowUpRight className="size-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

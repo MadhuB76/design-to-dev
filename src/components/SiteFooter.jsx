@@ -95,7 +95,7 @@ export default function SiteFooter({ dark = false }) {
             <ul className="mt-3 space-y-2 text-sm font-medium">
               <li>
                 <Link to="/work/ledger" className="hover:text-vermilion transition-colors">
-                  01 · Ledger (2026 Beta)
+                  01 · Ledger (In-House Beta)
                 </Link>
               </li>
               <li>
@@ -146,8 +146,8 @@ export default function SiteFooter({ dark = false }) {
                 “{profile.mantra}”
               </p>
             </div>
-            <p className="mt-6 font-mono text-[11px] opacity-55">
-              © {new Date().getFullYear()} {profile.name} · {profile.location}
+            <p className="mt-6 font-sans text-[11px] opacity-55">
+              © 2027 {profile.name}
             </p>
           </div>
         </div>

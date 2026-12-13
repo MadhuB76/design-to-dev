@@ -89,8 +89,8 @@ export default function ProjectCollageCard({ project, reverse = false }) {
       >
         {/* Top Meta Badges */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs text-vermilion font-semibold">
-            {project.index} / {project.year}
+          <span className="font-sans text-xs text-vermilion font-bold">
+            {project.index}
           </span>
           {project.isMostRecent && (
             <span className="inline-flex items-center gap-1 rounded-full bg-vermilion px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">

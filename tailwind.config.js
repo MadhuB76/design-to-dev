@@ -3,13 +3,16 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        // Strictly 2 font styles across the entire site:
+        // 1. Special display font: Cabin Sketch ("The Journey So Far" font)
+        // 2. Normal supporting font: Plus Jakarta Sans
         sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "sans-serif"],
-        serif: ['"Instrument Serif"', "Georgia", "serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
-        hand: ['"Caveat"', "cursive"],
-        notes: ['"Architects Daughter"', "cursive"],
-        sketch: ['"Cabin Sketch"', "cursive"],
-        doodle: ['"Rubik Doodle Shadow"', "cursive"],
+        sketch: ['"Cabin Sketch"', '"Plus Jakarta Sans"', "sans-serif"],
+        serif: ['"Cabin Sketch"', '"Plus Jakarta Sans"', "sans-serif"],
+        doodle: ['"Cabin Sketch"', '"Plus Jakarta Sans"', "sans-serif"],
+        mono: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        hand: ['"Cabin Sketch"', '"Plus Jakarta Sans"', "sans-serif"],
+        notes: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
       },
       colors: {
         // Exact warm palette from the reference reel & madhuux.vercel.app

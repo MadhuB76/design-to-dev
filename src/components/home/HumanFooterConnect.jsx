@@ -1,130 +1,98 @@
 import React, { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
-import { ArrowUpRight, Calendar, CheckCircle2, Send } from "lucide-react";
-import madhuDoodleWave from "../../assets/stickers/madhu-doodle-wave.png";
+import { ArrowUpRight, Calendar, Mail } from "lucide-react";
 import { profile } from "../../data/archiveData";
 
-const EMAILJS_PUBLIC_KEY = "4redalHgblELDY_nR";
-const EMAILJS_SERVICE_ID = "service_t0xrbf8";
-const EMAILJS_CLIENT_TEMPLATE = "template_w70y9cl";
-const EMAILJS_OWNER_TEMPLATE = "template_p99kj59";
-
 /**
- * Awwwards-Inspired Human Connection Footer
- * - Warm espresso & terracotta palette
- * - Features Madhu's stylized waving doodle character holding his lemon tea mug,
- *   magnetic 15-min call button, clean social links, and an intuitive tactile
- *   "Studio Postcard to Hyderabad" that live-signs your name in cursive as you type
- *   and stamps a terracotta postmark when sent!
+ * Universal Simple Abstract Golden-Ratio (1.618 : 1) Footer
+ * - Used across EVERY page (Home, Projects Hub, all 4 Case Studies, Contact)
+ * - Smart section links route back to Home and scroll cleanly when clicked from inner pages
+ * - Zero postcard clutter, zero location, strictly © 2027, 2 fonts only
  */
 export default function HumanFooterConnect() {
   const [magOffset, setMagOffset] = useState({ x: 0, y: 0 });
-  const [formData, setFormData] = useState({
-    name: "",
-    mail: "",
-    story: "",
-  });
-  const [status, setStatus] = useState({ type: "idle", text: "" });
-  const [stamped, setStamped] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
 
   const handleMagneticMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const dx = e.clientX - (rect.left + rect.width / 2);
     const dy = e.clientY - (rect.top + rect.height / 2);
-    setMagOffset({ x: dx * 0.22, y: dy * 0.22 });
+    setMagOffset({ x: dx * 0.2, y: dy * 0.2 });
   };
 
   const resetMagnetic = () => setMagOffset({ x: 0, y: 0 });
 
-  const handleChange = (e) =>
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus({ type: "sending", text: "" });
-    try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_OWNER_TEMPLATE,
-        {
-          story: formData.story,
-          name: formData.name,
-          mail: formData.mail,
-          phone: "",
-        },
-        EMAILJS_PUBLIC_KEY,
-      );
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_CLIENT_TEMPLATE,
-        {
-          name: formData.name,
-          mail: formData.mail,
-        },
-        EMAILJS_PUBLIC_KEY,
-      );
-      setStamped(true);
-      setStatus({
-        type: "success",
-        text: "Postcard stamped & delivered! Check your inbox for confirmation.",
-      });
-      setFormData({ name: "", mail: "", story: "" });
-    } catch {
-      setStatus({
-        type: "error",
-        text: "Couldn't send postcard right now — grab a 15-min slot on my calendar!",
-      });
+  const jumpHomeSection = (hash) => {
+    if (isHome) {
+      document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate("/");
+      window.setTimeout(() => {
+        document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+      }, 360);
     }
   };
 
   return (
     <footer
       id="connect"
-      className="madhu-dark-canvas relative text-cream pt-20 pb-16 sm:pt-28 sm:pb-20 overflow-hidden"
+      className="madhu-dark-canvas relative text-cream pt-20 pb-12 sm:pt-24 sm:pb-14 overflow-hidden border-t border-cream/10"
     >
-      {/* Subtle Top Terracotta Hairline + Final Director Line Destination */}
-      <div className="mx-auto max-w-7xl px-6 sm:px-10">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-center">
-          {/* =================================================================
-              LEFT: WAVING DOODLE CHARACTER + MAGNETIC CALL CTA + SOCIALS
-             ================================================================= */}
-          <div className="lg:col-span-6 space-y-7">
-            <div className="flex items-center gap-4">
-              <motion.img
-                whileHover={{ rotate: -4, scale: 1.05 }}
-                src={madhuDoodleWave}
-                alt="Madhu doodle character waving with a mug of lemon tea"
-                loading="lazy"
-                className="w-24 sm:w-28 h-auto object-contain select-none"
-                draggable={false}
-              />
-              <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-terracotta/40 bg-terracotta/15 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-terracotta-soft">
-                  <span className="size-2 rounded-full bg-terracotta animate-pulse" />
-                  Open to roles & select builds
-                </span>
-                <p className="mt-2 font-hand text-2xl text-cream/85">
-                  “Always up for product puzzles & good tea.”
-                </p>
-              </div>
-            </div>
+      {/* Subtle Abstract Golden-Ratio Hairline Geometry Overlay */}
+      <svg
+        viewBox="0 0 1200 420"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
+        fill="none"
+      >
+        <line
+          x1="742"
+          y1="0"
+          x2="742"
+          y2="420"
+          stroke="rgba(250, 247, 240, 0.08)"
+          strokeWidth="1"
+        />
+        <line
+          x1="742"
+          y1="260"
+          x2="1200"
+          y2="260"
+          stroke="rgba(250, 247, 240, 0.08)"
+          strokeWidth="1"
+        />
+        <path
+          d="M 742 420 A 420 420 0 0 1 1162 0"
+          stroke="rgba(250, 247, 240, 0.06)"
+          strokeWidth="1"
+        />
+        <circle cx="742" cy="260" r="3.5" fill="#E65027" opacity="0.75" />
+      </svg>
 
-            <h2 className="text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[1.02]">
-              Good things start
-              <span className="block font-serif italic font-normal text-terracotta mt-1">
-                with a conversation.
-              </span>
+      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
+        {/* Strict Golden-Ratio Main Band (1.618fr : 1fr) */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.618fr_1fr] gap-12 lg:gap-16 pb-14 sm:pb-16 border-b border-cream/12 items-end">
+          {/* LEFT MAJOR BLOCK (1.618fr): Statement + Direct Actions */}
+          <div className="space-y-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-terracotta/40 bg-terracotta/12 px-3.5 py-1 font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-terracotta">
+              <span className="size-1.5 rounded-full bg-terracotta animate-pulse" />
+              Open to roles &amp; select builds
+            </span>
+
+            <h2 className="font-sketch text-4xl sm:text-6xl font-bold uppercase tracking-wide leading-[0.98] text-cream max-w-2xl">
+              Good Things Start{" "}
+              <span className="text-terracotta">With a Conversation.</span>
             </h2>
 
-            <p className="max-w-md text-sm sm:text-base leading-relaxed text-cream/60">
-              Bring a messy product problem, a team opening, or an unfinished
-              idea. Pick a time directly on my calendar — or drop a quick
-              postcard right beside this.
+            <p className="max-w-lg font-sans text-sm sm:text-base font-medium leading-relaxed text-cream/65">
+              Bring a messy product problem, a team opening, or an unfinished idea — let&apos;s turn chaos into calm craft.
             </p>
 
-            {/* Magnetic Call CTA */}
-            <div className="pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <motion.a
                 href={profile.calendarUrl}
                 target="_blank"
@@ -133,192 +101,97 @@ export default function HumanFooterConnect() {
                 onPointerLeave={resetMagnetic}
                 animate={{ x: magOffset.x, y: magOffset.y }}
                 transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                data-cursor="15-MIN MEET"
-                className="inline-flex items-center gap-2.5 rounded-full bg-terracotta px-7 py-4 text-sm font-bold text-white shadow-lg hover:bg-terracotta-deep transition-colors"
+                data-cursor="CALL"
+                className="inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-3.5 font-sans text-xs font-bold uppercase tracking-[0.14em] text-white shadow-lg hover:bg-cream hover:text-espresso transition-colors"
               >
                 <Calendar className="size-4" />
-                <span>Schedule a 15-min Call</span>
+                <span>Schedule a Call</span>
                 <ArrowUpRight className="size-4" />
               </motion.a>
-            </div>
 
-            {/* Clean Editorial Social Row */}
-            <div className="pt-4 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-cream/10">
-              {profile.socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1 font-mono text-xs uppercase tracking-widest text-cream/65 hover:text-terracotta transition-colors"
-                >
-                  <span>{s.label}</span>
-                  <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              ))}
+              <Link
+                to="/contact"
+                data-cursor="CONTACT"
+                className="inline-flex items-center gap-2 rounded-full border border-cream/25 px-6 py-3.5 font-sans text-xs font-bold uppercase tracking-[0.14em] text-cream hover:border-terracotta hover:bg-terracotta hover:text-white transition-colors"
+              >
+                <Mail className="size-4" />
+                <span>Write a Note</span>
+                <ArrowUpRight className="size-4" />
+              </Link>
             </div>
           </div>
 
-          {/* =================================================================
-              RIGHT: TACTILE INTERACTIVE STUDIO POSTCARD TO HYDERABAD
-             ================================================================= */}
-          <div className="lg:col-span-6">
-            <motion.form
-              onSubmit={handleSubmit}
-              whileHover={{ rotate: 0 }}
-              initial={{ rotate: 0.8 }}
-              className="relative rounded-2xl border-2 border-cream/15 bg-cream-card p-6 sm:p-8 text-espresso shadow-[0_26px_60px_rgba(0,0,0,0.45)]"
-            >
-              {/* Animated Terracotta Rubber Postmark Stamp After Sending! */}
-              {stamped && (
-                <motion.div
-                  initial={{ scale: 1.8, opacity: 0, rotate: -18 }}
-                  animate={{ scale: 1, opacity: 1, rotate: -12 }}
-                  className="pointer-events-none absolute right-6 top-20 z-20 rounded-full border-2 border-dashed border-terracotta px-4 py-2 font-mono text-[10px] font-extrabold uppercase tracking-widest text-terracotta bg-cream-card/90"
-                >
-                  ★ Stamped & Sent · HYD ★
-                </motion.div>
-              )}
-
-              {/* Postcard Top Header + Illustrated Postage Stamp */}
-              <div className="flex items-start justify-between gap-4 pb-5 border-b border-espresso/15">
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-terracotta font-bold">
-                    Studio Postcard · Direct Inbox
-                  </span>
-                  <h3 className="mt-1 font-serif italic text-2xl sm:text-3xl text-espresso">
-                    To: Madhu Bavireddy — Hyderabad, IN
-                  </h3>
-                </div>
-
-                {/* Perforated Postage Stamp Badge */}
-                <div
-                  aria-hidden="true"
-                  className="shrink-0 flex flex-col items-center justify-center border-2 border-dashed border-terracotta/70 bg-terracotta/10 px-3 py-2 text-center select-none"
-                >
-                  <span className="font-mono text-[9px] font-bold uppercase text-terracotta">
-                    AIR MAIL
-                  </span>
-                  <span className="font-sketch text-lg font-bold text-espresso leading-none mt-0.5">
-                    2026
-                  </span>
-                </div>
-              </div>
-
-              {/* Intuitive Postcard Fields */}
-              <div className="mt-5 space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label
-                      htmlFor="pc-name"
-                      className="block font-mono text-[10px] uppercase tracking-wider text-espresso-muted mb-1"
-                    >
-                      Your Name
-                    </label>
-                    <input
-                      id="pc-name"
-                      name="name"
-                      type="text"
-                      autoComplete="name"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Alex"
-                      className="w-full border-b border-espresso/25 bg-transparent py-2 text-sm font-medium text-espresso placeholder:text-espresso/35 focus:border-terracotta focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="pc-email"
-                      className="block font-mono text-[10px] uppercase tracking-wider text-espresso-muted mb-1"
-                    >
-                      Reply Email
-                    </label>
-                    <input
-                      id="pc-email"
-                      name="mail"
-                      type="email"
-                      inputMode="email"
-                      autoComplete="email"
-                      required
-                      value={formData.mail}
-                      onChange={handleChange}
-                      placeholder="alex@studio.com"
-                      className="w-full border-b border-espresso/25 bg-transparent py-2 text-sm font-medium text-espresso placeholder:text-espresso/35 focus:border-terracotta focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="pc-story"
-                    className="block font-mono text-[10px] uppercase tracking-wider text-espresso-muted mb-1"
+          {/* RIGHT MINOR BLOCK (1fr): Abstract Golden-Ratio Navigation & Social Matrix */}
+          <div className="grid grid-cols-2 gap-8 lg:pl-6">
+            <div>
+              <p className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-cream/45">
+                Navigate
+              </p>
+              <ul className="mt-4 space-y-2.5 font-sans text-sm font-semibold">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => jumpHomeSection("timeline")}
+                    className="text-cream/80 hover:text-terracotta transition-colors"
                   >
-                    Your Note
-                  </label>
-                  <textarea
-                    id="pc-story"
-                    name="story"
-                    rows={3}
-                    required
-                    value={formData.story}
-                    onChange={handleChange}
-                    placeholder="Write a quick note — roles, projects, or curious ideas..."
-                    className="postcard-lines w-full rounded-lg border border-espresso/15 bg-cream/60 px-3.5 py-2 text-sm leading-[32px] text-espresso placeholder:text-espresso/35 focus:border-terracotta focus:outline-none resize-y"
-                  />
-                </div>
-              </div>
+                    The Journey
+                  </button>
+                </li>
+                <li>
+                  <Link
+                    to="/projects"
+                    className="text-cream/80 hover:text-terracotta transition-colors"
+                  >
+                    Projects
+                  </Link>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => jumpHomeSection("personal-hobbies")}
+                    className="text-cream/80 hover:text-terracotta transition-colors"
+                  >
+                    Beyond the Screen
+                  </button>
+                </li>
+                <li>
+                  <Link
+                    to="/contact"
+                    className="text-cream/80 hover:text-terracotta transition-colors"
+                  >
+                    Contact
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-              {status.text && (
-                <p
-                  role="status"
-                  className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-terracotta"
-                >
-                  {status.type === "success" && (
-                    <CheckCircle2 className="size-4 shrink-0" />
-                  )}
-                  <span>{status.text}</span>
-                </p>
-              )}
-
-              {/* Live Handwritten Signature Preview + Stamp & Send Button */}
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-espresso/12">
-                <div className="font-hand text-2xl text-espresso-muted">
-                  {formData.name.trim() ? (
-                    <span>
-                      Signed,{" "}
-                      <strong className="text-terracotta font-normal">
-                        {formData.name}
-                      </strong>
-                    </span>
-                  ) : (
-                    <span>Signed, your name appears here ✎</span>
-                  )}
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={status.type === "sending"}
-                  data-cursor="STAMP & SEND"
-                  className="editorial-btn inline-flex items-center gap-2 rounded-full bg-espresso px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-cream disabled:opacity-50"
-                >
-                  <Send className="size-3.5" />
-                  <span>
-                    {status.type === "sending"
-                      ? "Stamping..."
-                      : "Stamp & Send"}
-                  </span>
-                </button>
-              </div>
-            </motion.form>
+            <div>
+              <p className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-cream/45">
+                Elsewhere
+              </p>
+              <ul className="mt-4 space-y-2.5 font-sans text-sm font-semibold">
+                {profile.socials.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1.5 text-cream/80 hover:text-terracotta transition-colors"
+                    >
+                      <span>{s.label}</span>
+                      <ArrowUpRight className="size-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Colophon */}
-        <div className="mt-16 pt-6 border-t border-cream/10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-cream/40">
-          <span>© 2026 {profile.name} · DESIGNING SENSE FROM CURIOUS CHAOS.</span>
-          <span>HYDERABAD, INDIA · CRAFTED WITH HUMAN TOUCH</span>
+        {/* Clean Bottom Colophon — Strictly © 2027, Zero Location */}
+        <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/50">
+          <span>© 2027 {profile.name}</span>
+          <span>Designing Sense From Curious Chaos</span>
         </div>
       </div>
     </footer>

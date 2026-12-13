@@ -1,109 +1,127 @@
 import React, { useEffect, useRef, useState } from "react";
-import researchSvg from "../../assets/Research.svg";
-import uiDesignSvg from "../../assets/UI Design.svg";
-import testingSvg from "../../assets/Testing.svg";
-import experienceSvg from "../../assets/Experience.svg";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import sparkDoodle from "../../assets/timeline/journey-01-spark.png";
+import shiftDoodle from "../../assets/timeline/journey-02-shift.png";
+import leapDoodle from "../../assets/timeline/journey-03-leap.png";
 import projectsSvg from "../../assets/Projects!.svg";
-import comingSoonSvg from "../../assets/Coming Soon.svg";
+import balanceDoodle from "../../assets/timeline/journey-05-balance.png";
+import experienceSvg from "../../assets/Experience.svg";
 
 const MADHU_JOURNEY = [
   {
     id: "j-01",
     num: "01",
-    year: "2002",
-    badge: "ORIGIN · INDIA",
-    title: "Margins Full of Doodles",
-    body: "Born in 2002. Long before I knew what UI/UX was called, every notebook margin was packed with sketches, comic panels, and half-built ideas.",
+    label: "Spark",
+    badge: "THE SPARK",
+    title: "Margins Full of Chaos",
+    body: "Before ever knowing what design meant, every blank page was full of restless sketches, wild scribbles, and curiosity about how things work.",
     note: "curiosity dialed way too high",
-    doodle: comingSoonSvg,
-    x: 150,
+    doodle: sparkDoodle,
+    invertSvg: false,
+    x: 115,
     row: "bottom",
   },
   {
     id: "j-02",
     num: "02",
-    year: "2020",
-    badge: "B.TECH · COMPUTER SCIENCE",
-    title: "Code Met Visual Craft",
-    body: "Studied Computer Science at Parul University — learning how systems work under the hood while falling down the rabbit hole of interfaces and typography.",
-    note: "where logic met sketchbooks",
-    doodle: researchSvg,
-    x: 710,
+    label: "Shift",
+    badge: "THE SHIFT",
+    title: "Seeing Beyond the Surface",
+    body: "Drawing slowly turned into noticing — asking why one experience feels effortless while another makes people pause, squint, and give up.",
+    note: "every friction hides a clue",
+    doodle: shiftDoodle,
+    invertSvg: false,
+    x: 590,
     row: "top",
   },
   {
     id: "j-03",
     num: "03",
-    year: "2022",
-    badge: "AGE 20 · FIRST CLIENT",
-    title: "First Paid Gig Felt Unreal",
-    body: "Landed my first freelance client project at twenty. Seeing a rough sketch turn into something a real business shipped and paid for changed everything.",
-    note: "taking care of the people I love",
-    doodle: uiDesignSvg,
-    x: 1270,
+    label: "Leap",
+    badge: "THE LEAP",
+    title: "When a Sketch Landed",
+    body: "Putting a rough idea into someone's hands for the first time changed everything — watching a quiet doodle actually solve something real.",
+    note: "ideas matter when they land",
+    doodle: leapDoodle,
+    invertSvg: false,
+    x: 1065,
     row: "bottom",
   },
   {
     id: "j-04",
     num: "04",
-    year: "2023–24",
-    badge: "CODETTA DIGITAL",
-    title: "Brand Systems & Global Shopify",
-    body: "Held a dual UX/UI & brand role at Codetta Digital — researching UK print manufacturing and shipping SuperTuff Menus for hospitality buyers worldwide.",
-    note: "understand the business before pixels",
+    label: "Room",
+    badge: "THE ROOM",
+    title: "Speaking for the Craft",
+    body: "Design stops being a solo sketchbook pretty quickly. The real growth happened in rooms full of people — listening hard, pitching, and finding clarity together.",
+    note: "listen twice, then draw",
     doodle: projectsSvg,
-    x: 1830,
+    invertSvg: true,
+    x: 1540,
     row: "top",
   },
   {
     id: "j-05",
     num: "05",
-    year: "2025",
-    badge: "SUGARINC · HYDERABAD",
-    title: "Multi-Role Ecosystems & Real Lessons",
-    body: "Joined Sugarinc Network Solutions. Designed multi-role service workflows (HELPI) and motorsport concepts (xlr8), learning how code constraints shape UX.",
-    note: "prototypes must survive real code",
-    doodle: testingSvg,
-    x: 2390,
+    label: "Balance",
+    badge: "THE BALANCE",
+    title: "Where Chaos Meets Structure",
+    body: "Wild ideas need rails, and rigid systems need soul. Letting messy instinct collide with calm structure is where the best craft begins.",
+    note: "wild ideas, calm bones",
+    doodle: balanceDoodle,
+    invertSvg: false,
+    x: 2015,
     row: "bottom",
   },
   {
     id: "j-06",
     num: "06",
-    year: "2026 · NOW",
-    badge: "DESIGN + FRONT-END",
-    title: "Building Ledger & Figuring Things Out",
-    body: "Designing and coding multi-entity financial workflows in Ledger — pairing systems architecture with React craft, gym iron, and late-night lemon tea.",
+    label: "Now",
+    badge: "RIGHT NOW",
+    title: "Good? Yes. Better? Always.",
+    body: "How is it going? Honestly, it's good — and it can always be better. Still questioning, still untangling messy problems, still chasing the sharper version.",
     note: "entering the work next ↓",
     doodle: experienceSvg,
-    x: 2950,
+    invertSvg: true,
+    x: 2490,
     row: "top",
   },
 ];
 
+// Tangled-to-structured freehand Director Line weaving through the center corridor (y ≈ 225..304):
+// Extra loose & tangled through early chaos (01–03), finding confident rhythmic loops as chaos meets structure (04–06)
+const DIRECTOR_PATH =
+  "M 78 0 L 78 188 C 78 264, 136 288, 198 262 C 248 240, 260 292, 224 300 C 190 308, 194 246, 258 248 C 304 250, 326 286, 298 294 C 272 302, 276 244, 344 250 C 402 256, 444 282, 488 266 C 534 250, 546 296, 512 302 C 478 308, 478 246, 558 244 C 626 242, 672 282, 738 258 C 792 238, 820 284, 788 294 C 758 304, 756 244, 836 248 C 912 252, 958 286, 1020 266 C 1070 250, 1082 294, 1046 302 C 1014 308, 1016 248, 1102 250 C 1180 252, 1240 284, 1312 262 C 1368 244, 1402 290, 1368 302 C 1334 312, 1334 248, 1422 244 C 1502 240, 1568 272, 1644 254 C 1696 242, 1720 282, 1688 292 C 1658 302, 1658 246, 1742 250 C 1836 254, 1902 278, 1986 258 C 2040 246, 2060 286, 2028 296 C 1998 304, 1998 248, 2088 252 C 2188 256, 2268 276, 2364 254 C 2422 240, 2450 280, 2418 290 C 2388 300, 2388 246, 2482 248 C 2582 250, 2666 268, 2746 252 C 2834 236, 2890 278, 2890 368 L 2890 560";
+
+const TRACK_WIDTH = 3020;
+
 /**
- * Horizontal Scroll Director-Line Timeline
- * - Sticky horizontal scroll canvas on the reel's rich terracotta (#E65027) paper
- * - The continuous cream-white Director Line enters vertically from the top (from GoldenHero),
- *   gradually draws itself across all 6 personalized Madhu cards with a live tracking ink-tip dot,
- *   and curves downward off the bottom edge at the end to enter the Products section below!
+ * Seamless Open-Canvas Designer Journey Timeline
+ * - Pure white brush-ink illustrations directly on terracotta (zero boxes, zero medallions)
+ * - Consistent hand-drawn style matching Madhu's original `Experience.svg` & `Projects!.svg`
+ * - Pure designer journey narrative (no apps, companies, tools, or years) — chaos meeting structure
+ * - Tangled-to-structured white Director Line drawn smoothly on the GPU in lockstep with scroll
  */
 export default function DirectorTimeline() {
   const sectionRef = useRef(null);
   const pathRef = useRef(null);
-  const [progress, setProgress] = useState(0);
-  const [pathLen, setPathLen] = useState(4600);
-  const [tipPoint, setTipPoint] = useState({ x: 110, y: 120 });
+  const tipGlowRef = useRef(null);
+  const tipDotRef = useRef(null);
+  const pathLenRef = useRef(5600);
   const [viewportW, setViewportW] = useState(1280);
-
-  const TRACK_WIDTH = 3480;
+  const [activeIdx, setActiveIdx] = useState(0);
 
   useEffect(() => {
     const updateMetrics = () => {
       setViewportW(window.innerWidth);
       if (pathRef.current) {
-        const len = pathRef.current.getTotalLength();
-        setPathLen(len);
+        pathLenRef.current = pathRef.current.getTotalLength();
       }
     };
     updateMetrics();
@@ -111,40 +129,44 @@ export default function DirectorTimeline() {
     return () => window.removeEventListener("resize", updateMetrics);
   }, []);
 
-  useEffect(() => {
-    const onScroll = () => {
-      const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const scrollable = el.offsetHeight - window.innerHeight;
-      if (scrollable <= 0) return;
-      const p = Math.max(0, Math.min(1, -rect.top / scrollable));
-      setProgress(p);
+  const isMobile = viewportW < 640;
+  const startShift = isMobile ? -78 : 0;
+  const maxShift = Math.max(0, TRACK_WIDTH - viewportW + 100);
 
-      if (pathRef.current) {
-        const total = pathRef.current.getTotalLength();
-        // Start slightly drawn on entry (6%) and complete 100% into the bottom exit at p=1
-        const drawn = total * Math.min(1, 0.06 + p * 0.94);
-        const pt = pathRef.current.getPointAtLength(drawn);
-        setTipPoint({ x: pt.x, y: pt.y });
-      }
-    };
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 115,
+    damping: 26,
+    mass: 0.28,
+  });
 
-  const maxShift = Math.max(0, TRACK_WIDTH - viewportW + 80);
-  const translateX = -progress * maxShift;
+  const trackX = useTransform(smoothProgress, [0, 1], [startShift, -maxShift]);
+  const lineProgress = useTransform(smoothProgress, [0, 1], [0.045, 1]);
 
-  const drawRatio = Math.min(1, 0.06 + progress * 0.94);
-  const dashOffset = pathLen * (1 - drawRatio);
+  useMotionValueEvent(smoothProgress, "change", (latest) => {
+    const p = Math.max(0, Math.min(1, latest));
+    const nextIdx = Math.min(
+      MADHU_JOURNEY.length - 1,
+      Math.round(p * (MADHU_JOURNEY.length - 1)),
+    );
+    setActiveIdx((prev) => (prev === nextIdx ? prev : nextIdx));
 
-  const activeIdx = Math.min(
-    MADHU_JOURNEY.length - 1,
-    Math.round(progress * (MADHU_JOURNEY.length - 1)),
-  );
+    if (pathRef.current && tipGlowRef.current && tipDotRef.current) {
+      const total = pathLenRef.current || pathRef.current.getTotalLength();
+      const drawn = total * Math.min(1, 0.045 + p * 0.955);
+      const pt = pathRef.current.getPointAtLength(drawn);
+      const cx = String(pt.x);
+      const cy = String(pt.y);
+      tipGlowRef.current.setAttribute("cx", cx);
+      tipGlowRef.current.setAttribute("cy", cy);
+      tipDotRef.current.setAttribute("cx", cx);
+      tipDotRef.current.setAttribute("cy", cy);
+    }
+  });
 
   const jumpTo = (idx) => {
     const el = sectionRef.current;
@@ -155,115 +177,115 @@ export default function DirectorTimeline() {
     window.scrollTo({ top: target, behavior: "smooth" });
   };
 
-  // Continuous Director Path:
-  // Enters vertically at top-left (M 95 0 -> L 95 155), weaves through all 6 stages with expressive loops,
-  // and exits vertically downward off the floor at the far right (L 3375 560) into Selected Work!
-  const DIRECTOR_PATH =
-    "M 95 0 L 95 160 C 95 255, 190 275, 310 265 C 470 250, 560 405, 510 435 C 460 462, 445 335, 590 240 C 715 160, 815 150, 930 185 C 1090 230, 1210 320, 1410 295 C 1575 275, 1680 405, 1630 438 C 1580 468, 1555 340, 1715 245 C 1855 165, 1965 155, 2095 190 C 2265 235, 2385 325, 2565 295 C 2745 265, 2885 165, 3095 190 C 3275 212, 3375 315, 3375 435 L 3375 560";
-
   return (
     <section
       id="timeline"
       ref={sectionRef}
       aria-label="The journey so far"
-      className="relative h-[360vh] w-full"
+      className="relative h-[380vh] w-full"
     >
       <div className="sticky top-0 flex h-dvh w-full flex-col justify-between overflow-hidden reel-terracotta-paper text-cream">
         {/* Top Minimal Timeline Header */}
-        <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-6 sm:px-10 pt-6 pb-3 border-b border-cream/20">
-          <span className="font-hand text-xl sm:text-2xl text-cream/90">
-            Madhu Bavireddy
+        <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-10 pt-6 pb-3 border-b border-cream/20">
+          <span className="hidden sm:inline font-sketch text-xl sm:text-2xl font-bold text-cream/90">
+            Madhu
           </span>
-          <h2 className="font-sketch text-2xl sm:text-4xl font-bold uppercase tracking-widest text-cream">
+          <h2 className="pr-44 sm:pr-0 font-sketch text-xl sm:text-4xl font-bold uppercase tracking-wider sm:tracking-widest text-cream leading-tight">
             The Journey So Far
           </h2>
-          <span className="font-mono text-[11px] uppercase tracking-widest text-cream/85">
-            2002 — Present
+          <span className="hidden md:inline pr-36 sm:pr-44 font-sans text-[11px] font-bold uppercase tracking-widest text-cream/85">
+            Scroll to Follow
           </span>
         </div>
 
         {/* =================================================================
-            HORIZONTAL STAGE DIRECTED BY THE SELF-DRAWING INK LINE
+            OPEN TERRACOTTA CANVAS WITH CHAOS-TO-STRUCTURE WHITE LINE & ART
            ================================================================= */}
         <div className="relative flex-1 flex items-center overflow-hidden">
-          <div
-            className="relative h-[530px] shrink-0 will-change-transform"
+          <motion.div
+            className="relative h-[550px] shrink-0 will-change-transform"
             style={{
               width: `${TRACK_WIDTH}px`,
-              transform: `translate3d(${translateX}px, 0, 0)`,
+              x: trackX,
             }}
           >
-            {/* Continuous Director SVG Line */}
+            {/* Tangled-to-Structured Continuous Director SVG Line */}
             <svg
-              viewBox="0 0 3480 530"
+              viewBox="0 0 3020 550"
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               fill="none"
               aria-hidden="true"
             >
-              {/* Subtle preview dotted path ahead */}
+              {/* Subtle dashed preview of the tangled path ahead */}
               <path
                 d={DIRECTOR_PATH}
                 stroke="rgba(250, 247, 240, 0.22)"
-                strokeWidth="2"
-                strokeDasharray="5 8"
+                strokeWidth="2.2"
+                strokeDasharray="6 8"
               />
 
-              {/* Active Self-Drawing Solid Director Line (normalized via pathLength="1") */}
-              <path
+              {/* Seamless Self-Drawing Solid White Tangled Director Line */}
+              <motion.path
                 ref={pathRef}
                 d={DIRECTOR_PATH}
-                pathLength="1"
                 stroke="#FAF7F0"
-                strokeWidth="3.5"
+                strokeWidth="3.8"
                 strokeLinecap="round"
-                strokeDasharray="1"
-                strokeDashoffset={Math.max(0, 1 - drawRatio)}
-                style={{
-                  transition: "stroke-dashoffset 75ms linear",
-                }}
+                strokeLinejoin="round"
+                style={{ pathLength: lineProgress }}
               />
 
-              {/* Cursive Handwritten Whispers Along the Open Loops Between Cards */}
+              {/* Sketch Whispers in Open Opposite Halves */}
               {MADHU_JOURNEY.slice(0, -1).map((item, idx) => (
                 <text
                   key={`whisper-${item.id}`}
-                  x={item.x + 365}
-                  y={idx % 2 === 0 ? 462 : 98}
-                  fill="rgba(250, 247, 240, 0.9)"
-                  style={{ fontFamily: '"Caveat", cursive', fontSize: "23px" }}
+                  x={item.x + 85}
+                  y={idx % 2 === 0 ? 112 : 448}
+                  fill="rgba(250, 247, 240, 0.72)"
+                  style={{
+                    fontFamily: '"Cabin Sketch", sans-serif',
+                    fontSize: "20px",
+                    fontWeight: 700,
+                  }}
                 >
                   {item.note}
                 </text>
               ))}
 
-              {/* Exit Cue at the End of the Line Directing Into Selected Work! */}
+              {/* Exit Cue Directing Into Selected Work */}
               <text
-                x="3240"
-                y="495"
+                x="2690"
+                y="458"
                 fill="#FAF7F0"
-                style={{ fontFamily: '"Caveat", cursive', fontSize: "24px" }}
+                style={{
+                  fontFamily: '"Cabin Sketch", sans-serif',
+                  fontSize: "22px",
+                  fontWeight: 700,
+                }}
               >
                 into selected work ↓
               </text>
 
-              {/* Glowing Live Ink-Tip Director Dot Riding the Leading Edge! */}
+              {/* Glowing Live Ink-Tip Director Dot Riding Every Loop at 120fps */}
               <circle
-                cx={tipPoint.x}
-                cy={tipPoint.y}
-                r="11"
+                ref={tipGlowRef}
+                cx="78"
+                cy="188"
+                r="12"
                 fill="rgba(250, 247, 240, 0.28)"
               />
               <circle
-                cx={tipPoint.x}
-                cy={tipPoint.y}
+                ref={tipDotRef}
+                cx="78"
+                cy="188"
                 r="5.5"
                 fill="#FAF7F0"
                 stroke="#151311"
-                strokeWidth="2"
+                strokeWidth="2.2"
               />
             </svg>
 
-            {/* Personalized Madhu Milestone Cards (UX Selection Handles + Sketch Vignette) */}
+            {/* Closer Designer Journey Milestones (Consistent Hand-Drawn White Ink Directly on Terracotta) */}
             {MADHU_JOURNEY.map((stage, idx) => {
               const isCurrent = idx === activeIdx;
               const isTop = stage.row === "top";
@@ -273,102 +295,84 @@ export default function DirectorTimeline() {
                   key={stage.id}
                   onClick={() => jumpTo(idx)}
                   data-cursor="CHAPTER"
-                  className="group absolute w-[320px] sm:w-[350px] cursor-pointer"
+                  className={`group absolute w-[320px] sm:w-[445px] cursor-pointer transition-opacity duration-500 ${
+                    isCurrent ? "opacity-100" : "opacity-82 hover:opacity-100"
+                  }`}
                   style={{
                     left: `${stage.x}px`,
-                    top: isTop ? "62px" : "195px",
+                    top: isTop ? "6px" : "342px",
                   }}
                 >
                   <div
-                    className={`relative rounded-xl border bg-cream-card p-5 text-espresso transition-all duration-300 ${
-                      isCurrent
-                        ? "border-espresso shadow-[0_18px_40px_rgba(21,19,17,0.28)] -translate-y-1"
-                        : "border-espresso/20 shadow-md opacity-92 hover:opacity-100 hover:-translate-y-0.5"
+                    className={`flex items-center gap-3.5 sm:gap-5 transition-transform duration-500 ${
+                      isCurrent ? "translate-y-0 scale-[1.02]" : "translate-y-1 scale-100"
                     }`}
                   >
-                    {/* Personalized Designer Touch: Figma-style 6px selection corner nodes on active card! */}
-                    {isCurrent && (
-                      <>
-                        <span
-                          aria-hidden="true"
-                          className="absolute -left-1 -top-1 size-2 border border-terracotta bg-cream-card"
-                        />
-                        <span
-                          aria-hidden="true"
-                          className="absolute -right-1 -top-1 size-2 border border-terracotta bg-cream-card"
-                        />
-                        <span
-                          aria-hidden="true"
-                          className="absolute -bottom-1 -left-1 size-2 border border-terracotta bg-cream-card"
-                        />
-                        <span
-                          aria-hidden="true"
-                          className="absolute -bottom-1 -right-1 size-2 border border-terracotta bg-cream-card"
-                        />
-                      </>
-                    )}
-
-                    {/* Top Meta Bar */}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-espresso px-2.5 py-0.5 font-mono text-[10px] font-bold text-cream">
-                        <span>{stage.num}</span>
-                        <span className="text-terracotta">·</span>
-                        <span>{stage.year}</span>
-                      </span>
-                      <span className="font-mono text-[9px] uppercase tracking-widest text-terracotta font-semibold">
-                        {stage.badge}
-                      </span>
-                    </div>
-
-                    {/* Title & Story */}
-                    <h3 className="mt-3 text-lg sm:text-xl font-extrabold tracking-tight text-espresso leading-snug">
-                      {stage.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-espresso-muted">
-                      {stage.body}
-                    </p>
-
-                    {/* Personal Sketch + Margin Note Footer */}
-                    <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-espresso/10 pt-2.5">
+                    {/* Large Hand-Drawn Pure White-Ink Illustration Directly on Terracotta */}
+                    <div className="relative shrink-0 flex h-28 w-32 sm:h-44 sm:w-48 items-center justify-center">
                       <img
                         src={stage.doodle}
-                        alt=""
+                        alt={stage.title}
                         loading="lazy"
-                        className="h-9 w-16 object-contain opacity-90"
+                        decoding="async"
+                        draggable={false}
+                        className={`h-full w-full object-contain select-none drop-shadow-[0_4px_12px_rgba(21,19,17,0.12)] ${
+                          stage.invertSvg
+                            ? "brightness-0 invert opacity-95"
+                            : "opacity-95"
+                        }`}
                       />
-                      <span className="font-hand text-lg text-terracotta leading-none">
-                        “{stage.note}”
-                      </span>
+                    </div>
+
+                    {/* Pure Designer Journey Copy Directly on Terracotta (Zero Apps, Companies, or Years) */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-espresso px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.14em] text-cream">
+                          <span>{stage.num}</span>
+                          <span className="text-terracotta">•</span>
+                          <span>{stage.badge}</span>
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2 font-sketch text-2xl sm:text-[1.75rem] font-bold tracking-wide text-cream leading-[1.06]">
+                        {stage.title}
+                      </h3>
+
+                      <p className="mt-1.5 font-sans text-xs sm:text-[13px] font-medium leading-relaxed text-cream/92">
+                        {stage.body}
+                      </p>
                     </div>
                   </div>
                 </article>
               );
             })}
-          </div>
+          </motion.div>
         </div>
 
-        {/* Bottom Chapter Pill Scrubber */}
-        <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-start gap-2 px-6 sm:px-10 pb-14 sm:pb-5 pt-2.5 border-t border-cream/20">
-          <span className="hidden lg:inline font-hand text-xl text-cream/90 mr-3">
-            follow the line →
-          </span>
-          {MADHU_JOURNEY.map((st, idx) => {
-            const active = idx === activeIdx;
-            return (
-              <button
-                key={st.id}
-                type="button"
-                onClick={() => jumpTo(idx)}
-                className={`rounded-full px-3 py-1 font-mono text-[10px] sm:text-[11px] transition-all ${
-                  active
-                    ? "bg-espresso text-cream font-bold scale-105 shadow"
-                    : "bg-cream/15 text-cream/90 hover:bg-cream/25"
-                }`}
-              >
-                {st.num} · {st.year}
-              </button>
-            );
-          })}
+        {/* Bottom Year-Free Chapter Pill Scrubber */}
+        <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-5 sm:px-10 pb-5 sm:pb-6 pt-3 border-t border-cream/20">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <span className="hidden lg:inline font-sketch text-xl font-bold text-cream/90 mr-2 shrink-0">
+              follow the line →
+            </span>
+            {MADHU_JOURNEY.map((st, idx) => {
+              const active = idx === activeIdx;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => jumpTo(idx)}
+                  className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-all ${
+                    active
+                      ? "bg-espresso text-cream scale-105 shadow"
+                      : "bg-cream/15 text-cream/90 hover:bg-cream/25"
+                  }`}
+                >
+                  {st.num} · {st.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

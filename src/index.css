@@ -30,6 +30,33 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Enforce zero italic or oblique typography anywhere per design system */
+*,
+*::before,
+*::after {
+  font-style: normal !important;
+}
+
+/* Abstract hollow stroke display utility for hero background lettering */
+.portfolio-outline-stroke {
+  color: transparent;
+  -webkit-text-stroke: 2.5px #151311;
+}
+
+.portfolio-outline-terracotta {
+  color: transparent;
+  -webkit-text-stroke: 2.5px #e65027;
+}
+
+@media (min-width: 768px) {
+  .portfolio-outline-stroke {
+    -webkit-text-stroke: 3.5px #151311;
+  }
+  .portfolio-outline-terracotta {
+    -webkit-text-stroke: 3.5px #e65027;
+  }
+}
+
 :target {
   scroll-margin-top: 4.5rem;
 }
