@@ -1,41 +1,210 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-cream: #f3efe6;
+  --bg-cream-warm: #eae3d5;
+  --bg-cream-card: #faf7f0;
+  --ink-espresso: #151311;
+  --ink-dark: #11100e;
+  --ink-muted: #686056;
+  --accent-terracotta: #e65027;
+  --accent-terracotta-deep: #c83e18;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--ink-espresso);
+  container-type: scroll-state;
+}
+
 body {
-  font-family: "Manrope", sans-serif;
-  overflow-x: hidden;
-  color: #221429;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--ink-espresso);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-@layer base {
-  body {
-    @apply font-manrope;
+:target {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Warm parchment paper canvas from the reel */
+.reel-cream-paper {
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(rgba(21, 19, 17, 0.05) 1px, transparent 0),
+    radial-gradient(rgba(230, 80, 39, 0.025) 1px, transparent 0);
+  background-size: 28px 28px, 44px 44px;
+  background-position: 0 0, 14px 18px;
+}
+
+/* Signature Terracotta-Vermilion paper from the reel */
+.reel-terracotta-paper {
+  background-color: var(--accent-terracotta);
+  background-image:
+    radial-gradient(rgba(21, 19, 17, 0.075) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
+  background-size: 26px 26px, 39px 39px;
+  background-position: 0 0, 13px 16px;
+}
+
+/* Deep warm espresso-black surface from madhuux.vercel.app */
+.madhu-dark-canvas {
+  background-color: var(--ink-dark);
+}
+
+/* Legacy aliases for inner case study pages */
+.paper-grain,
+.ivory-canvas {
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(rgba(21, 19, 17, 0.05) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.charcoal-grid {
+  background-color: var(--ink-dark);
+  background-image: linear-gradient(
+    to right,
+    rgba(243, 239, 230, 0.04) 1px,
+    transparent 1px
+  );
+  background-size: 20% 100%;
+}
+
+/* Postcard airmail ruled lines */
+.postcard-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(21, 19, 17, 0.12) 31px,
+    rgba(21, 19, 17, 0.12) 32px
+  );
+}
+
+/* Organic hand-drawn pill */
+.doodle-pill,
+.sketch-pill {
+  border: 1.5px solid currentColor;
+  border-radius: 255px 28px 225px 28px / 28px 225px 28px 255px;
+}
+
+/* Directional terracotta ink-wipe button */
+.editorial-btn {
+  position: relative;
+  overflow: hidden;
+  transition: color 260ms ease, border-color 260ms ease, transform 200ms ease;
+}
+
+.editorial-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-terracotta);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.editorial-btn:hover::before {
+  transform: scaleX(1);
+}
+
+.editorial-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Vinyl spin */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 
-@layer components {
-  /* === Desktop === */
-  .h1-title   { @apply text-h1 font-bold; }
-  .h2-title   { @apply text-h2 font-bold; }
-  .h3-title   { @apply text-h3 font-semibold; }
-  .h4-title   { @apply text-h4 font-bold; }
-  .p-body     { @apply text-p font-normal; }
-  .nav-link   { @apply text-nav font-normal; }
-
-  /* === Mobile === */
-  .mh1-title  { @apply text-mh1 font-bold; }
-  .mh2-title  { @apply text-mh2 font-bold; }
-  .mh3-title  { @apply text-mh3 font-bold; }
-  .mh4-title  { @apply text-mh4 font-bold; }
-  .mh4xs-title{ @apply text-mh4xs font-bold; }
-
-  /* Specials */
-  .h1-caps    { @apply text-nav font-semibold uppercase; }
-  .about-text { @apply text-nav font-normal; }
+.animate-vinyl {
+  animation: vinyl-spin 10s linear infinite;
 }
 
+.animate-vinyl-paused {
+  animation: vinyl-spin 10s linear infinite;
+  animation-play-state: paused;
+}
+
+/* Sticky top bar on inner routes */
+.site-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+}
+
+@container scroll-state((scrolled: bottom) and (scrollable: top)) {
+  .site-topbar:not(:focus-within) {
+    transform: translateY(-100%);
+  }
+}
+
+.site-topbar.is-hidden:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+/* Native modal dialog top-layer rules per Modern Web Guidance */
+dialog.archive-dialog {
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(94vw, 980px);
+  max-height: 90dvh;
+  margin: auto;
+  overflow: visible;
+}
+
+dialog.archive-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.archive-dialog::backdrop {
+  background: rgba(17, 16, 14, 0.8);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+details.editorial-disclosure > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.editorial-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.editorial-disclosure[open] .disclosure-chevron {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-vinyl {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

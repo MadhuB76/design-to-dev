@@ -3,26 +3,79 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        manrope: ["Manrope", "sans-serif"],
+        sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "sans-serif"],
+        serif: ['"Instrument Serif"', "Georgia", "serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+        hand: ['"Caveat"', "cursive"],
+        notes: ['"Architects Daughter"', "cursive"],
+        sketch: ['"Cabin Sketch"', "cursive"],
+        doodle: ['"Rubik Doodle Shadow"', "cursive"],
       },
-
-      height: {
-        'screen-minus-24': 'calc(100vh - 24vh)',
-        'screen-minus-10': 'calc(100vh - 16vh)',
+      colors: {
+        // Exact warm palette from the reference reel & madhuux.vercel.app
+        cream: {
+          DEFAULT: "#F3EFE6",
+          warm: "#EAE3D5",
+          card: "#FAF7F0",
+        },
+        terracotta: {
+          DEFAULT: "#E65027",
+          soft: "#ED633D",
+          deep: "#C83E18",
+        },
+        espresso: {
+          DEFAULT: "#151311",
+          deep: "#0E0D0B",
+          elevated: "#1E1B18",
+          muted: "#686056",
+        },
+        // Keep clean aliases for existing inner routes (/work, /work/:id, /contact)
+        paper: {
+          DEFAULT: "#F3EFE6",
+          warm: "#EAE3D5",
+          card: "#FAF7F0",
+        },
+        ink: {
+          DEFAULT: "#151311",
+          muted: "#686056",
+          faint: "#988E82",
+        },
+        charcoal: {
+          DEFAULT: "#11100E",
+          elevated: "#1B1916",
+          border: "#2B2823",
+        },
+        vermilion: {
+          DEFAULT: "#E65027",
+          coral: "#ED633D",
+          deep: "#C83E18",
+        },
+        ivory: {
+          DEFAULT: "#F3EFE6",
+          warm: "#EAE3D5",
+          line: "#DFD7C8",
+        },
+        plum: {
+          DEFAULT: "#151311",
+          deep: "#0E0D0B",
+          muted: "#686056",
+        },
+        crimson: {
+          DEFAULT: "#E65027",
+          deep: "#C83E18",
+        },
+        mint: {
+          DEFAULT: "#E65027",
+          deep: "#C83E18",
+        },
+        ochre: "#D6C4A7",
+        teal: "#E65027",
       },
-
-      fontSize: {
-        h1: ["44px", { lineHeight: "auto" }],
-        h2: ["38px", { lineHeight: "auto" }],
-        h3: ["32px", { lineHeight: "auto" }],
-        h4: ["26px", { lineHeight: "auto" }],
-        p: ["22px", { lineHeight: "auto" }],
-        nav: ["16px", { lineHeight: "auto" }],
-        mh1: ["28px", { lineHeight: "auto" }],
-        mh2: ["22px", { lineHeight: "auto" }],
-        mh3: ["16px", { lineHeight: "auto" }],
-        mh4: ["14px", { lineHeight: "auto" }],
-        mh4xs: ["10px", { lineHeight: "auto" }],
+      boxShadow: {
+        clipping:
+          "0 14px 34px -12px rgba(21, 19, 17, 0.14), 0 2px 6px rgba(21, 19, 17, 0.05)",
+        "clipping-hover":
+          "0 22px 46px -14px rgba(21, 19, 17, 0.22), 0 4px 10px rgba(21, 19, 17, 0.08)",
       },
     },
   },

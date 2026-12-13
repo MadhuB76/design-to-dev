@@ -1,936 +1,670 @@
-// Ported verbatim from the Next.js (:3000) demo - lib/projects.ts.
-// Full case-study data used by the /projects/:id detail page.
+// Resolved project imagery via Vite glob so both dev and production builds bundle reliably.
+const projectAssets = import.meta.glob("./projects/**/*.{png,jpg,jpeg,webp}", {
+  eager: true,
+  import: "default",
+});
+
+function asset(relativePath) {
+  const key = `./projects/${relativePath}`;
+  return projectAssets[key] || "";
+}
 
 export const categories = [
   "All",
-  "Design",
-  "Development",
-  "Branding",
-  "Freelance"
-]
+  "Product & Systems",
+  "Mobile UX",
+  "E-commerce",
+  "Concept & Brand",
+];
 
 export const projects = [
-  // Helpi
   {
-    id: "helpi",
-    title: "Helpi",
-    client: "On-Demand Service Platform",
+    id: "ledger",
+    index: "01",
+    title: "Ledger",
+    tagline: "Every entry belongs to a bigger picture.",
+    client: "In-House Financial Platform",
+    year: "2026",
+    isMostRecent: true,
+    narrativeAngle: "Workflow-led",
+    narrativeHook: "Understanding a complex product through its workflows.",
+    status: "In-house Beta · Ongoing Development",
+    statusTone: "active",
+    whyItsHere:
+      "My most recent work — and the clearest proof of how I design and build multi-entity systems where structure matters more than surface polish.",
+    exactRole:
+      "UI/UX Designer & Front-End Developer — owned information architecture, workflow design, access governance UI, and front-end implementation.",
     description:
-      "Designing trust, transparency, and accountability across a service marketplace by creating a seamless experience for both customers and service professionals.",
-    year: "2025",
-    image: "/src/data/projects/helpi/Hero.png",
-    categories: ["Design","Branding"],
-    tags: ["Mobile App","UX Research","Service Design","Workflow Design","Design System"],
+      "An in-house financial management platform connecting personal and business contexts across entities, accounts, transactions, allocations, and role-based permissions.",
+    image: asset("ledger/ledgerhero.png"),
+    secondaryImages: [asset("ledger/03.png"), asset("ledger/05.png")],
+    accentColor: "#6366F1",
+    categories: ["Product & Systems", "Mobile UX"],
+    tags: [
+      "Multi-Entity Systems",
+      "Information Architecture",
+      "Role-Based Access",
+      "Front-End Dev",
+    ],
     featured: true,
     caseStudy: {
-      role: "UI/UX Designer",
-
+      role: "UI/UX Designer & Front-End Developer",
+      timeline: "In-House Beta · 2026 (Ongoing)",
       services: [
         "Product Design",
-        "Service Design",
-        "UX Strategy",
+        "Information Architecture",
         "Workflow Design",
-        "Design System"
+        "Access Control UX",
+        "Front-End Implementation",
       ],
-
-      timeline: "Product Ecosystem · 2025",
-
       intro:
-        "Helpi is a multi-sided service platform consisting of a Customer App, Helper App, and Management Portal. The project focused on simplifying service operations, reducing onboarding friction, preventing service disputes, and creating a scalable ecosystem capable of supporting multiple service categories under a single platform.",
-
-      stats: [
-        { label: "Platforms", value: "3" },
-        { label: "User Types", value: "3" },
-        { label: "Service Categories", value: "Unlimited" }
+        "Ledger is an in-house financial management platform built for people and teams juggling both personal and business finances across multiple entities, accounts, currencies, and collaborators. Instead of treating transactions as isolated rows, every record stays tied to who owns it, which entity it belongs to, and who is allowed to touch it.",
+      tldr: {
+        problem:
+          "Standard finance trackers flatten everything into a single feed of isolated transactions. Once multiple legal entities, shared accounts, and collaborators enter the picture, context breaks down fast.",
+        researchAndShift:
+          "Mapping real bookkeeping routines revealed users constantly flip between two mental models: 'What happened in this bank account?' and 'What does this entity owe or spend?' That directly produced Ledger's dual Account/Entity navigation lenses.",
+        honestOutcome:
+          "Currently in active in-house beta and ongoing development. No fabricated usability lift or revenue numbers claimed — the focus is real workflow clarity under daily internal use.",
+      },
+      rejectedIdeas: [
+        {
+          idea: "Single unified personal + business transaction feed",
+          whyRejected:
+            "Early drafts mixed personal expenses with business accounts under one list with color tags. In practice, one mis-tagged expense polluted business reporting, so we built an explicit 3-part transaction split sheet separating personal and business contexts.",
+        },
+        {
+          idea: "Unconstrained filter drawers with nested dropdowns",
+          whyRejected:
+            "Tested checkbox lists versus chip selectors side by side for categories, accounts, and date ranges. Chips worked for short sets but became noisy with 15+ accounts; we kept structured lists with instant Apply/Reset and documented both alternatives honestly rather than claiming an A/B winner.",
+        },
       ],
-
+      edgeCases: [
+        "Unallocated records: Imported bank lines without an entity or category stay surfaced in a dedicated 'Needs Context' queue instead of vanishing into 'Uncategorized'.",
+        "Split transactions across owners: One payment can be split proportionally between personal and multiple business entities while validating that splits sum to 100%.",
+        "Role boundary conflicts: Separated Entity access, Account access, and User navigation visibility so a collaborator can log expenses without seeing unrelated owner balances.",
+      ],
+      highlightsSummary: [
+        { label: "Core Workflows", value: "6" },
+        { label: "Navigation Lenses", value: "Account + Entity" },
+        { label: "Status", value: "In-House Beta" },
+      ],
       sections: [
         {
-          id: "overview",
-          label: "Overview",
+          id: "problem-space",
           phase: "01",
-          heading: "Designing a complete service ecosystem",
-          image: "/src/data/projects/helpi/01.png",
+          label: "The Problem",
+          heading: "Isolated transactions break down once multiple entities exist",
+          image: asset("ledger/02.png"),
           body: [
-            "Helpi is not a single application. It is an ecosystem composed of a Customer App, Helper App, and Management Portal that work together to facilitate service delivery from booking to completion.",
-            "The challenge was designing experiences for multiple stakeholders while maintaining operational efficiency, transparency, and trust throughout the service lifecycle."
-          ]
+            "Most finance apps assume one person, one wallet, and a flat list of expenses. The moment a founder or finance lead tracks multiple business entities alongside personal accounts, spreadsheets take over and visibility disappears.",
+            "The core problem wasn't visual polish — it was preserving relationships between accounts, entities, categories, currencies, and stakeholders without turning every screen into an accounting textbook.",
+          ],
+          highlights: [
+            "Fragmented account & entity records",
+            "Personal and business spending colliding",
+            "Multi-owner visibility without accidental exposure",
+          ],
         },
-
         {
-          id: "ecosystem",
-          label: "Ecosystem Design",
+          id: "system-architecture",
           phase: "02",
-          heading: "Connecting customers, helpers, and operations",
-          image: "/src/data/projects/helpi/02.png",
+          label: "Follow the Relationship",
+          heading: "Two parallel navigation lenses instead of one rigid tree",
+          image: asset("ledger/03.png"),
           body: [
-            "Every successful service requires coordination between customers requesting services, helpers delivering them, and management teams overseeing operations.",
-            "The ecosystem was designed to create seamless communication and visibility between all three parties while ensuring each platform remains focused on its specific responsibilities."
+            "Rather than forcing users down a single hierarchy, Ledger pairs an Account perspective (account list -> transactions -> linked entities) with an Entity perspective (entity list -> categories -> linked accounts).",
+            "Every entry stays anchored to a single source of truth while adapting to whichever question the user is asking in the moment.",
           ],
           highlights: [
-            "Customer App",
-            "Helper App",
-            "Management Portal",
-            "Unified Service Lifecycle"
-          ]
+            "Entity-based financial structure",
+            "Account-first and Entity-first views",
+            "Multi-currency support built into core records",
+          ],
         },
-
         {
-          id: "onboarding",
-          label: "Simplifying Onboarding",
+          id: "context-and-splits",
           phase: "03",
-          heading: "Reducing friction before users even start",
-          image: "/src/data/projects/helpi/03.png",
+          label: "Give Amounts Context",
+          heading: "Turning unallocated entries into clean personal & business splits",
+          image: asset("ledger/05.png"),
           body: [
-            "Early onboarding concepts introduced too many steps before users could begin using the platform. Every additional screen increased the risk of abandonment.",
-            "The onboarding experience was restructured to remove unnecessary friction, allowing users to reach core functionality faster while still collecting essential information."
+            "Manual entries and imported bank records rarely arrive neatly labeled. Ledger surfaces unallocated records clearly and lets users assign entities, categories, or split a single receipt across personal and business contexts in a 3-part split sheet.",
           ],
           highlights: [
-            "Reduced User Friction",
-            "Faster Activation",
-            "Simplified Flow",
-            "Improved Accessibility"
-          ]
+            "Unallocated queue for imported transactions",
+            "3-part personal vs. business split sheet",
+            "Zero-sum validation before saving allocations",
+          ],
         },
-
         {
-          id: "marketplace",
-          label: "Service Marketplace",
+          id: "access-governance",
           phase: "04",
-          heading: "Making service discovery effortless",
-          image: "/src/data/projects/helpi/04.png",
+          label: "Define Boundaries",
+          heading: "Granular role-based access without admin paralysis",
+          image: asset("ledger/04.png"),
           body: [
-            "The marketplace experience was designed to help customers quickly discover, understand, and book services without feeling overwhelmed.",
-            "Information hierarchy, category structures, and booking flows were carefully organized to reduce decision fatigue and support faster service selection."
-          ]
+            "Collaborating on finances requires strict boundaries. Ledger splits governance into three clear planes: Entity access controls, Account access controls, and User navigation access.",
+            "Admins can invite team members or accountants with exact visibility instead of handing over all-or-nothing credentials.",
+          ],
+          highlights: [
+            "Entity-level permissions",
+            "Account-level visibility rules",
+            "Scoped navigation per role",
+          ],
         },
-
         {
-          id: "helper-workflow",
-          label: "Helper Workflow",
+          id: "visibility-and-filters",
           phase: "05",
-          heading: "Designing for professionals in the field",
-          image: "/src/data/projects/helpi/05.png",
+          label: "Find Relevant Records",
+          heading: "Structured summaries, filters, and operational clarity",
+          image: asset("ledger/06.png"),
           body: [
-            "Unlike customers, helpers interact with the platform while actively performing work. Their experience needed to prioritize speed, clarity, and task progression.",
-            "The workflow was structured around job acceptance, navigation, arrival verification, service execution, and completion."
-          ]
+            "Financial tools accumulate thousands of entries quickly. Filtering by category, account, and date range — paired with transparent Apply/Reset states — helps users isolate answers in seconds.",
+            "During exploration, we compared checkbox lists against chip filters side by side to evaluate scannability under dense account lists.",
+          ],
         },
-
         {
-          id: "dispute-prevention",
-          label: "Dispute Prevention",
+          id: "future-and-reflection",
           phase: "06",
-          heading: "Solving problems before they happen",
-          image: "/src/data/projects/helpi/06.png",
+          label: "What's Next & Reflection",
+          heading: "Structure before interface — and building what I designed",
+          image: asset("ledger/08.png"),
           body: [
-            "One of the most critical challenges involved preventing disputes between customers and service providers. Questions such as whether a helper arrived, when a service started, and whether a task was completed needed clear answers.",
-            "To address this, verification checkpoints were introduced throughout the service lifecycle, creating accountability and reducing ambiguity for all participants."
-          ],
-          highlights: [
-            "OTP Verification",
-            "Arrival Confirmation",
-            "Completion Validation",
-            "Shared Accountability"
-          ]
-        },
-
-        {
-          id: "management-platform",
-          label: "Management Platform",
-          phase: "07",
-          heading: "Giving operations teams complete visibility",
-          image: "/src/data/projects/helpi/07.png",
-          body: [
-            "Behind every completed service is an operational system responsible for assigning jobs, monitoring progress, and resolving issues.",
-            "The management platform was designed to provide administrators with visibility into active services, helper performance, customer requests, and operational bottlenecks."
-          ]
-        },
-
-        {
-          id: "designing-for-scale",
-          label: "Designing For Scale",
-          phase: "08",
-          heading: "Building beyond a single service category",
-          image: "/src/data/projects/helpi/08.png",
-          body: [
-            "A key objective was ensuring the platform could expand beyond its initial offerings. Rather than designing around specific services, the system was structured to support an unlimited number of future categories.",
-            "This scalable approach allows the platform to evolve without requiring fundamental changes to the user experience."
-          ],
-          highlights: [
-            "Modular Architecture",
-            "Scalable Categories",
-            "Reusable Components",
-            "Future-Ready Structure"
-          ]
-        },
-
-        {
-          id: "validation",
-          label: "Validation",
-          phase: "09",
-          heading: "Testing decisions with real users",
-          image: "/src/data/projects/helpi/09.png",
-          body: [
-            "Rather than relying solely on assumptions, key workflows were reviewed with real users to identify friction points and usability concerns.",
-            "Feedback gathered from testing sessions directly influenced onboarding simplification, service booking flows, and dispute prevention mechanisms."
-          ]
-        },
-
-        {
-          id: "key-decisions",
-          label: "Key Decisions",
-          phase: "10",
-          heading: "The decisions that shaped the experience",
-          image: "/src/data/projects/helpi/10.png",
-          body: [
-            "Several strategic decisions had a significant impact on the final product. Simplifying onboarding improved accessibility, OTP verification strengthened trust, and completion validation reduced disputes.",
-            "These decisions were not driven by aesthetics but by measurable operational and user experience improvements."
-          ]
-        },
-
-        {
-          id: "reflection",
-          label: "Reflection",
-          phase: "11",
-          heading: "Designing systems, not just screens",
-          // image: "/src/assets/case-studies/helpi/11.png",
-          body: [
-            "Helpi reinforced the importance of thinking beyond individual interfaces. Every decision affected customers, service providers, and operational teams simultaneously.",
-            "The project highlighted how successful service platforms depend on carefully designed systems that balance usability, scalability, accountability, and operational efficiency."
+            "Working across both UI/UX and front-end development forced every design decision to survive real state management, edge cases, and form validation.",
+            "Next iterations explore smart transaction categorization and anomaly surfacing — built on top of the structured entity model already in beta.",
           ],
         },
-      ]
+      ],
     },
   },
-  // Axlr8
+  {
+    id: "helpi",
+    index: "02",
+    title: "HELPI",
+    tagline: "A new client experience within an existing service.",
+    client: "On-Demand Service Platform",
+    year: "2025",
+    isMostRecent: false,
+    narrativeAngle: "Problem-led",
+    narrativeHook: "Designing around real-world constraints — including why production stalled.",
+    status: "Beta Tested · Unsuccessful Production Rollout",
+    statusTone: "honest",
+    whyItsHere:
+      "Included intentionally as a 'good journey + hard lesson' case study: strong multi-role UX design that collided with legacy Framework7 engineering constraints after beta.",
+    exactRole:
+      "Product Designer — owned the Client App end-to-end (Rides, Courier, Home Services), plus the Helper multi-job workflow and Admin payment flow inside existing apps.",
+    description:
+      "Redesigning a multi-sided service platform (Customer App, Helper App, and Admin Portal) to reduce booking friction, prevent service disputes, and clarify field workflows.",
+    image: asset("helpi/Hero.png"),
+    secondaryImages: [asset("helpi/05.png"), asset("helpi/06.png")],
+    accentColor: "#7C3AED",
+    categories: ["Product & Systems", "Mobile UX"],
+    tags: [
+      "Multi-Role UX",
+      "Service Design",
+      "Dispute Prevention",
+      "Real Constraints",
+    ],
+    featured: true,
+    caseStudy: {
+      role: "Product Designer (Client App E2E · Helper Multi-Job · Admin Payments)",
+      timeline: "Product Ecosystem · 2025",
+      services: [
+        "Product Design",
+        "Service Ecosystem UX",
+        "Workflow Design",
+        "Prototyping",
+        "Design System",
+      ],
+      intro:
+        "I joined HELPI after the service was already live. Rather than pretending I designed the entire legacy suite from scratch, my ownership was clear: I designed and prototyped the new Client App end-to-end across Rides, Courier deliveries, and Home & Personal Services, redesigned the multi-job workflow inside the existing Helper App, and designed the payment & dispute-resolution flow inside the Admin Portal.",
+      tldr: {
+        problem:
+          "Customers faced high onboarding and booking friction across three very different service verticals, helpers struggled to juggle active jobs in the field, and disputes arose over whether a helper actually arrived or finished.",
+        researchAndShift:
+          "Reviewing real user flows showed ambiguity at handoff moments (arrival, start, completion) caused most support escalations — leading to OTP arrival verification, clear cancellation/rescheduling paths, and explicit admin payment states.",
+        honestOutcome:
+          "Beta tested with positive client feedback on the Client App's direction, but the production rollout was unsuccessful: the product sat on an inherited Framework7 implementation where required UI/workflow changes proved too brittle to deliver and maintain.",
+      },
+      rejectedIdeas: [
+        {
+          idea: "Upfront full-profile onboarding before browsing services",
+          whyRejected:
+            "Early onboarding concepts demanded multiple profile and address steps before users could even see available services. Every extra pre-browse screen risked abandonment, so we deferred non-essential inputs until checkout.",
+        },
+        {
+          idea: "Treating Figma prototypes as a handoff spec independent of Framework7",
+          whyRejected:
+            "The biggest lesson of the project: validating a polished prototype is not the same as validating what the legacy codebase can sustainably ship. Engineering constraints must sit inside design reviews from week one.",
+        },
+      ],
+      edgeCases: [
+        "Post-booking changes: Designed explicit flows for reviewing upcoming bookings, cancelling safely, picking another time slot, and confirming rescheduled plans.",
+        "Service disputes & proof of work: Added OTP arrival verification and completion validation checkpoints so neither customer nor helper relies on verbal claims.",
+        "Admin payment state machine: Mapped clear states and actions across Pending, Processing, Completed, Disputed, and Cancelled (approve, cancel, resolve, plus payment-method management).",
+      ],
+      highlightsSummary: [
+        { label: "Scope Owned", value: "Client E2E + 2 Flows" },
+        { label: "Verticals", value: "Rides · Courier · Home" },
+        { label: "Outcome", value: "Beta · Rollout Halted" },
+      ],
+      sections: [
+        {
+          id: "ecosystem-scope",
+          phase: "01",
+          label: "Context & Exact Scope",
+          heading: "Joining an active multi-sided ecosystem with clear boundaries",
+          image: asset("helpi/02.png"),
+          body: [
+            "HELPI connects three groups: customers booking everyday help, helpers executing jobs on the move, and operations teams handling payments and disputes.",
+            "Because HELPI already existed when I joined, my work spanned full ownership of the new Client App plus targeted workflow overhauls in the existing Helper App and Admin Portal.",
+          ],
+          highlights: [
+            "Client App: Full design & prototyping (Rides, Courier, Home Services)",
+            "Helper App: Multi-job & active navigation workflow only",
+            "Admin Portal: Payment states & dispute resolution flow only",
+          ],
+        },
+        {
+          id: "onboarding-and-booking",
+          phase: "02",
+          label: "Complete Client Flows",
+          heading: "Three distinct service journeys without cognitive overload",
+          image: asset("helpi/04.png"),
+          body: [
+            "Instead of cramming Rides, Courier, and Home Services into one awkward form, each vertical follows its natural mental model: location -> ride check -> live tracking for Rides; pickup/dropoff overview -> package tracking for Courier; service selection -> cart -> address & slot -> payment for Home Services.",
+            "Onboarding was stripped back so users could explore services immediately before committing account details.",
+          ],
+          highlights: [
+            "Deferred onboarding friction",
+            "Vertical-specific booking flows",
+            "Dedicated reschedule & cancel recovery states",
+          ],
+        },
+        {
+          id: "helper-workflow",
+          phase: "03",
+          label: "Helper Field Workflow",
+          heading: "Designing for speed and clarity while on the move",
+          image: asset("helpi/05.png"),
+          body: [
+            "Helpers interact with the app outdoors, often between jobs. The multi-job workflow prioritizes unambiguous state transitions: job acceptance, live map navigation, arrival confirmation, active job progress, and completion.",
+          ],
+        },
+        {
+          id: "dispute-prevention",
+          phase: "04",
+          label: "Dispute Prevention",
+          heading: "Solving 'he said, she said' before support gets called",
+          image: asset("helpi/06.png"),
+          body: [
+            "Disputes typically centered on three questions: Did the helper arrive on time? When did work begin? Was the task actually completed?",
+            "Introducing lightweight OTP arrival checks and completion sign-off created shared accountability for both sides without feeling bureaucratic.",
+          ],
+          highlights: [
+            "OTP arrival confirmation",
+            "Timestamped start/completion validation",
+            "Reduced ambiguity for operations teams",
+          ],
+        },
+        {
+          id: "admin-payments",
+          phase: "05",
+          label: "Admin Payment Flows",
+          heading: "Clear operational states for payments and escalations",
+          image: asset("helpi/07.png"),
+          body: [
+            "Inside the existing Admin Portal, I structured payment management around explicit lifecycle statuses — pending, processing, completed, disputed, and cancelled — pairing each with clear approve, cancel, and resolve actions plus payment-method controls.",
+          ],
+        },
+        {
+          id: "honest-retrospective",
+          phase: "06",
+          label: "Looking Back (The Hard Lesson)",
+          heading: "Why beta success didn't translate to production rollout",
+          image: asset("helpi/10.png"),
+          body: [
+            "While stakeholders responded positively to the redesigned Client App in beta, the underlying product relied on an inherited Framework7 codebase. Translating custom interactions and multi-state flows into that stack proved slow and fragile to maintain, halting production rollout.",
+            "Three lessons I now carry into every project: bring engineers into feasibility checks early, test the built experience (not just clickable prototypes), and evaluate maintainability whenever stepping into an existing product.",
+          ],
+          highlights: [
+            "Feasibility checks before prototype lock-in",
+            "Validate built code alongside Figma flows",
+            "Design for maintainability in inherited stacks",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "supertuff-menus",
+    index: "03",
+    title: "SuperTuff Menus",
+    tagline: "Durable menus. A clearer path to purchase.",
+    client: "SuperTuff Menus UK",
+    year: "2024",
+    isMostRecent: false,
+    narrativeAngle: "Business-led",
+    narrativeHook: "Translating specialist print manufacturing into clear buyer confidence.",
+    status: "Live Storefront · Shopify",
+    statusTone: "live",
+    liveUrl: "https://supertuffmenus.com/",
+    whyItsHere:
+      "A shipped international client storefront showing how domain research and plain-spoken product education outperform technical jargon in B2B e-commerce.",
+    exactRole:
+      "UI/UX Designer — owned industry research, information architecture, product education visuals, Shopify storefront design, and multi-currency international ordering flows.",
+    description:
+      "Transforming a niche UK print manufacturer of washable, waterproof hospitality menus into an international Shopify storefront built around restaurant owners' real decisions.",
+    image: asset("supertuffmenues/hero-stm.png"),
+    secondaryImages: [asset("supertuffmenues/05.png"), asset("supertuffmenues/08.png")],
+    accentColor: "#B91C1C",
+    categories: ["E-commerce", "Product & Systems"],
+    tags: [
+      "Shopify",
+      "Global E-commerce",
+      "Product Education",
+      "B2B Hospitality",
+    ],
+    featured: true,
+    caseStudy: {
+      role: "UI/UX Designer (Research, IA & Shopify Storefront)",
+      timeline: "Client Project · 2024",
+      liveUrl: "https://supertuffmenus.com/",
+      services: [
+        "E-commerce UX",
+        "Domain Research",
+        "Information Architecture",
+        "Shopify Design",
+        "International Commerce",
+      ],
+      intro:
+        "SuperTuff Menus is a UK specialist manufacturing wipeable, washable, tear-resistant menus and coasters for restaurants worldwide. Restaurant owners aren't print engineers — they just want to know if a menu survives spilled sauce, fits their table, and ships in their currency. The storefront bridges specialist manufacturing and effortless purchasing.",
+      tldr: {
+        problem:
+          "The product's true value lived inside complex print-production specs that hospitality buyers didn't understand, creating hesitation before ordering custom bulk runs.",
+        researchAndShift:
+          "Studying hospitality purchasing behavior shifted the hierarchy from 'how it's manufactured' to 'show it surviving real kitchen abuse first, compare Metric vs. US formats visually, and offer a low-friction free sample path.'",
+        honestOutcome:
+          "Shipped live on Shopify at supertuffmenus.com supporting global multi-currency ordering, sample requests, and tiered bulk quantities.",
+      },
+      rejectedIdeas: [
+        {
+          idea: "Leading product pages with technical polymer & printing terminology",
+          whyRejected:
+            "Hospitality owners care about washability, longevity, and cost-per-year — not substrate chemistry. We moved technical specs into accessible secondary blocks and led with visual proof ('Less manufacturing jargon, more \"that's what I need\"').",
+        },
+        {
+          idea: "Text-only size tables for A4, A3, Letter, and Legal menus",
+          whyRejected:
+            "International buyers struggled to visualize raw millimeter/inch dimensions. Replaced abstract dimension rows with comparative Metric vs. US format illustrations showing relative size and orientation side by side.",
+        },
+      ],
+      edgeCases: [
+        "Regional sizing & currency mismatches: Explicitly separated Metric and US format guides and surfaced localized currency switching so overseas restaurants don't accidentally order the wrong standard.",
+        "High-trust B2B first order: Added a clear 'Get a FREE sample' path directly in the hero and product journey so hesitant owners can physically wash-test a menu before placing a 200-unit bulk order.",
+      ],
+      highlightsSummary: [
+        { label: "Platform", value: "Shopify (Live)" },
+        { label: "Markets", value: "UK & Global" },
+        { label: "Core Shift", value: "Show, Then Explain" },
+      ],
+      sections: [
+        {
+          id: "problem-and-research",
+          phase: "01",
+          label: "Understanding the Business",
+          heading: "Designing for restaurant owners, not printing experts",
+          image: asset("supertuffmenues/03.png"),
+          body: [
+            "Before touching wireframes, I studied the printing techniques, material durability, and competitive landscape behind washable menus.",
+            "That research exposed the central gap: buyers couldn't tell why SuperTuff cost more than laminated paper until they saw it physically scrubbed under water.",
+          ],
+          highlights: [
+            "Product education -> buyer confidence",
+            "Demonstrate washability visually first",
+            "Keep technical print specs available, not dominant",
+          ],
+        },
+        {
+          id: "visual-choice",
+          phase: "02",
+          label: "Make Choice Visual",
+          heading: "Turning confusing menu formats into immediate visual clarity",
+          image: asset("supertuffmenues/05.png"),
+          body: [
+            "Menu sizes, folds, and regional standards (Metric vs. US formats) create instant friction during B2B ordering. Organizing product architecture around use cases, tabletop context, and side-by-side size comparisons made choosing feel obvious.",
+          ],
+        },
+        {
+          id: "storefront-and-samples",
+          phase: "03",
+          label: "Path to Purchase",
+          heading: "Tiered bulk ordering paired with low-friction sample requests",
+          image: asset("supertuffmenues/07.png"),
+          body: [
+            "The storefront connects product films, clear tiered quantity pricing (10+ to 200+ units), tabletop range photography (menus + coasters), and a prominent sample request flow for first-time buyers.",
+          ],
+        },
+        {
+          id: "global-commerce",
+          phase: "04",
+          label: "Global Commerce",
+          heading: "Multi-currency ordering built for international hospitality",
+          image: asset("supertuffmenues/08.png"),
+          body: [
+            "Because restaurants order from the UK, Europe, Australia, and the US, multi-currency pricing, international shipping clarity, and localized checkout flows were treated as first-class UX requirements on Shopify.",
+          ],
+          highlights: [
+            "Multi-currency storefront",
+            "Clear tiered bulk pricing",
+            "International shipping transparency",
+          ],
+        },
+        {
+          id: "decisions-and-takeaway",
+          phase: "05",
+          label: "Key Decisions & Takeaway",
+          heading: "Understand the business before designing its storefront",
+          image: asset("supertuffmenues/09.png"),
+          body: [
+            "SuperTuff Menus reinforced that great e-commerce design isn't about trendy layouts — it's about removing every ounce of buyer hesitation between 'what is this?' and 'add 100 to cart.'",
+          ],
+        },
+      ],
+    },
+  },
   {
     id: "axlr8",
+    index: "04",
     title: "AXLR8",
-    client: "Motorsport Media Platform",
-    description:
-      "Building a unified motorsport ecosystem that brings race streaming, team updates, automotive culture, and fan engagement into one immersive experience.",
+    tagline: "A more focused home for motorsport fans — beyond race day.",
+    client: "Motorsport Media Concept",
     year: "2025",
-    image: "/src/data/projects/Axlr8/2.jpg",
-    categories: [
-      "Design",
-      "Branding"
-    ],
+    isMostRecent: false,
+    narrativeAngle: "Product-led",
+    narrativeHook: "Building a cohesive product identity, not just a race streaming UI.",
+    status: "Independent Concept",
+    statusTone: "concept",
+    whyItsHere:
+      "Shows my visual craft, brand-system thinking, and end-to-end mobile IA when exploring a passion domain (F1 & MotoGP) with zero corporate guardrails.",
+    exactRole:
+      "Solo Product & Brand Designer — owned concept strategy, visual identity, icon system, information architecture, onboarding, Pitstop community, Reader mode, and 22 presentation boards.",
+    description:
+      "A mobile product concept unifying Formula 1 and MotoGP race content, editorial stories, team personalization, and automotive culture into one high-adrenaline ecosystem.",
+    image: asset("Axlr8/2.jpg"),
+    secondaryImages: [asset("Axlr8/13.jpg"), asset("Axlr8/18.jpg")],
+    accentColor: "#E11D48",
+    categories: ["Concept & Brand", "Mobile UX"],
     tags: [
-      "Mobile App",
-      "Entertainment",
-      "Sports Platform",
-      "Visual Design",
-      "Information Architecture"
+      "Visual Identity",
+      "Mobile App Concept",
+      "Editorial Reader",
+      "Design System",
     ],
     featured: true,
     caseStudy: {
       mode: "presentation",
-      role: "UI/UX Designer",
+      role: "Solo UI/UX & Brand Designer",
+      timeline: "Independent Concept · 2025",
       services: [
-        "Product Design",
-        "Branding",
-        "Visual Design",
-        "Brand Experience",
-        "Information Architecture"
-      ],
-      timeline: "Concept · 2025",
-      intro:
-        "AXLR8 is a motorsport-focused digital platform designed for Formula 1 and MotoGP enthusiasts. The project explores how race streaming, news, team content, and automotive culture can be unified into a single destination that keeps fans engaged before, during, and after race weekends.",
-      stats: [
-        { label: "Core Experiences", value: "4+" },
-        { label: "Fan Archetypes", value: "3" },
-        { label: "Content Ecosystems", value: "10+" }
-      ],
-      sections: [
-        {
-        id: "project-introduction",
-        label: "Introduction",
-        image: "/src/data/projects/Axlr8/1.jpg"
-      },
-      {
-        id: "hero-showcase",
-        label: "Hero Showcase",
-        image: "/src/data/projects/Axlr8/2.jpg"
-      },
-      {
-        id: "project-overview",
-        label: "About Project",
-        image: "/src/data/projects/Axlr8/3.jpg"
-      },
-      {
-        id: "app-icon-design",
-        label: "App Icon",
-        image: "/src/data/projects/Axlr8/4.jpg"
-      },
-      {
-        id: "ux-ui-testing",
-        label: "UX/UI Testing",
-        image: "/src/data/projects/Axlr8/5.jpg"
-      },
-      {
-        id: "persona-analysis",
-        label: "Persona Analysis",
-        image: "/src/data/projects/Axlr8/6.jpg"
-      },
-      {
-        id: "onboarding-experience",
-        label: "Onboarding",
-        image: "/src/data/projects/Axlr8/7.jpg"
-      },
-      {
-        id: "user-flow",
-        label: "User Flow",
-        image: "/src/data/projects/Axlr8/8.jpg"
-      },
-      {
-        id: "authentication-flow",
-        label: "Authentication",
-        image: "/src/data/projects/Axlr8/9.jpg"
-      },
-      {
-        id: "customer-journey-map",
-        label: "Customer Journey Map",
-        image: "/src/data/projects/Axlr8/10.jpg"
-      },
-      {
-        id: "early-visual-exploration",
-        label: "First Visualization",
-        image: "/src/data/projects/Axlr8/11.jpg"
-      },
-      {
-        id: "user-preferences",
-        label: "Preferences",
-        image: "/src/data/projects/Axlr8/12.jpg"
-      },
-      {
-        id: "home-experience",
-        label: "Main Page",
-        image: "/src/data/projects/Axlr8/13.jpg"
-      },
-      {
-        id: "content-discovery",
-        label: "Search By Category",
-        image: "/src/data/projects/Axlr8/14.jpg"
-      },
-      {
-        id: "brand-identity",
-        label: "Artwork & Branding",
-        image: "/src/data/projects/Axlr8/15.jpg"
-      },
-      {
-        id: "pitstop-experience",
-        label: "Pitstop",
-        image: "/src/data/projects/Axlr8/16.jpg"
-      },
-      {
-        id: "reader-experience",
-        label: "Reader",
-        image: "/src/data/projects/Axlr8/17.jpg"
-      },
-      {
-        id: "design-system",
-        label: "Design System",
-        image: "/src/data/projects/Axlr8/18.jpg"
-      },
-      {
-        id: "app-graphics",
-        label: "App Graphics",
-        image: "/src/data/projects/Axlr8/19.jpg"
-      },
-      {
-        id: "profile-experience",
-        label: "Profile",
-        image: "/src/data/projects/Axlr8/20.jpg"
-      },
-      {
-        id: "logo-showcase",
-        label: "Logo Showcase",
-        image: "/src/data/projects/Axlr8/21.jpg"
-      },
-      {
-        id: "screen-showcase",
-        label: "Screen Showcase",
-        type: "video",
-        src: "/src/data/projects/Axlr8/showcase.mp4"
-      },
-      {
-        id: "project-metrics",
-        label: "Metrics & Reflection",
-        image: "/src/data/projects/Axlr8/23.jpg"
-      }
-      ]
-    },
-  },
-  // Ledger
-  {
-    id: "ledger",
-    title: "Ledger",
-    client: "Financial Management Platform",
-    description:
-      "A financial management platform built to help individuals and organizations manage complex financial ecosystems through structured entities, accounts, transactions, and role-based access control.",
-    year: "2026",
-    image: "/src/data/projects/ledger/ledgerhero.png",
-    categories: [
-      "Design",
-      "Development",
-      "Branding"
-    ],
-    tags: [
-      "Mobile App",
-      "Financial Management",
-      "Multi-Entity System",
-      "Information Architecture",
-      "Access Control"
-    ],
-    featured: true,
-    caseStudy: {
-      role: ["UI/UX Designer,","\n", "Front-End Developer"],
-      services: [
-        "Product Design",
+        "Product Concept",
+        "Brand Identity",
+        "Mobile UI Design",
         "Information Architecture",
-        "Financial Systems Design",
-        "UX Research",
-        "Mobile App Design"
+        "Design System",
       ],
-      timeline: "Product Design · 2026",
       intro:
-        "Ledger is a financial management platform designed for individuals, businesses, and organizations that require complete visibility across complex financial structures. Built around entities, accounts, transactions, allocations, and user permissions, the platform enables multiple stakeholders to manage financial operations collaboratively while maintaining transparency, security, and control.",
-      stats: [
-        { label: "Core Modules", value: "8+" },
-        { label: "Access Levels", value: "Role-Based" },
-        { label: "Financial Structures", value: "Scalable" }
+        "A motorsport fan's obsession doesn't turn off when the checkered flag drops. AXLR8 explores how race streams, team updates, deep-dive journalism (Reader), and car-culture community threads (Pitstop) can share one unmistakable visual identity.",
+      tldr: {
+        problem:
+          "Motorsport fans jump across five disconnected apps for live race context, long-form engineering breakdowns, team news, and car-culture discussions.",
+        researchAndShift:
+          "Mapping three distinct fan archetypes (casual weekend watcher, team loyalist, technical gearhead) led to team-first onboarding personalization and separating quick race feeds from calm long-form reading ('Reader') and community culture ('Pitstop').",
+        honestOutcome:
+          "Independent concept — explicitly not a shipped product. While boards document personas, IA, and visual system craft, real streaming rights, engineering feasibility, and live retention metrics are not claimed.",
+      },
+      rejectedIdeas: [
+        {
+          idea: "Treating motorsport like a generic dark-mode sports scoreboard",
+          whyRejected:
+            "Early visual explorations felt indistinguishable from standard football/cricket apps. Shifting to expressive kinetic typography, bold crimson telemetry accents, and dedicated editorial photography gave AXLR8 its own pulse.",
+        },
       ],
-
-      sections: [
-        {
-          id: "overview",
-          label: "Overview",
-          phase: "01",
-          heading: "Bringing structure to financial complexity",
-          // image: "/src/data/projects/ledger/01.png",
-          body: [
-            "Organizations often manage finances across multiple entities, accounts, currencies, and stakeholders. As these structures grow, maintaining visibility and control becomes increasingly difficult.",
-            "Ledger was designed as a centralized financial management platform that organizes financial data into a scalable ecosystem, helping users manage complexity without sacrificing clarity."
-          ]
-        },
-
-        {
-          id: "problem-space",
-          label: "Problem Space",
-          phase: "02",
-          heading: "Financial systems become difficult to manage as they scale",
-          image: "/src/data/projects/ledger/02.png",
-          body: [
-            "Most financial tools focus on individual transactions or isolated accounts, making it difficult to manage larger organizational structures involving multiple owners, entities, and financial responsibilities.",
-            "The challenge was creating a system capable of supporting both personal finance and complex organizational operations while maintaining a clear and intuitive experience."
-          ],
-          highlights: [
-            "Fragmented Financial Information",
-            "Multi-Owner Collaboration",
-            "Limited Financial Visibility",
-            "Growing Operational Complexity"
-          ]
-        },
-
-        {
-          id: "system-architecture",
-          label: "System Architecture",
-          phase: "03",
-          heading: "Designing a hierarchy that scales",
-          image: "/src/data/projects/ledger/03.png",
-          body: [
-            "The platform was structured around a clear financial hierarchy consisting of entities, accounts, transactions, categories, and allocations. This architecture creates a single source of truth across the organization.",
-            "By organizing information into predictable layers, users can understand financial relationships more easily while maintaining consistency as operations grow."
-          ],
-          highlights: [
-            "Entity-Based Structure",
-            "Account Management",
-            "Transaction Allocation",
-            "Multi-Currency Support"
-          ]
-        },
-
-        {
-          id: "access-governance",
-          label: "Access & Governance",
-          phase: "04",
-          heading: "Giving users the right level of control",
-          image: "/src/data/projects/ledger/04.png",
-          body: [
-            "Financial information often involves multiple stakeholders with different responsibilities. Not every user should have access to every financial action.",
-            "Ledger introduces role-based permissions and access controls that allow organizations to manage visibility, editing rights, and operational responsibilities securely."
-          ],
-          highlights: [
-            "Role-Based Permissions",
-            "User Management",
-            "Controlled Financial Access",
-            "Operational Transparency"
-          ]
-        },
-
-        {
-          id: "key-decisions",
-          label: "Key Decisions",
-          phase: "05",
-          heading: "Reducing complexity through structure",
-          image: "/src/data/projects/ledger/05.png",
-          body: [
-            "Several strategic decisions shaped the experience, including separating personal and business finance contexts, introducing entity-driven financial organization, and enabling transaction allocation through split management.",
-            "These decisions improved clarity while ensuring the platform remained scalable for larger financial ecosystems."
-          ],
-          highlights: [
-            "Personal & Business Separation",
-            "Entity-Driven Management",
-            "Split Transactions",
-            "Allocation Controls"
-          ]
-        },
-
-        {
-          id: "operational-visibility",
-          label: "Operational Visibility",
-          phase: "06",
-          heading: "Making financial information easier to navigate",
-          image: "/src/data/projects/ledger/06.png",
-          body: [
-            "Financial systems generate large volumes of information that can quickly become overwhelming. Ledger prioritizes visibility through structured navigation, financial summaries, account relationships, and contextual information.",
-            "The goal was helping users find answers quickly without navigating through unnecessary complexity."
-          ]
-        },
-
-        {
-          id: "future-opportunities",
-          label: "Future Opportunities",
-          phase: "07",
-          heading: "From management to intelligence",
-          image: "/src/data/projects/ledger/07.png",
-          body: [
-            "Future versions of Ledger could leverage AI to automate categorization, detect anomalies, forecast financial trends, and surface actionable insights.",
-            "Rather than replacing financial decision-making, these systems would enhance visibility and reduce administrative overhead."
-          ],
-          highlights: [
-            "Automated Categorization",
-            "Transaction Intelligence",
-            "Cash Flow Forecasting",
-            "Anomaly Detection"
-          ]
-        },
-
-        {
-          id: "reflection",
-          label: "Reflection",
-          phase: "08",
-          heading: "Designing systems, not screens",
-          image: "/src/data/projects/ledger/08.png",
-          body: [
-            "Ledger reinforced the importance of designing around structure before interface. The project demonstrated how thoughtful information architecture can simplify complex financial operations and improve collaboration across multiple stakeholders.",
-            "More than a finance application, Ledger became an exploration of how design can transform operational complexity into clarity, control, and confidence."
-          ]
-        }
-      ]
-    },
-  },
-  // Supertuffmenus
-  {
-    id: "supertuff-menues",
-    title: "SuperTuff Menues",
-    client: "SuperTuff Menues UK",
-    description:
-      "Transforming a highly specialized print manufacturing business into a global ecommerce experience that simplifies product discovery, customization, and international ordering.",
-    year: "2024",
-    image: "/src/data/projects/supertuffmenues/hero-stm.png",
-    categories: [
-      "Design","Branding", "Development", 
-    ],
-    tags: [
-      "Shopify",
-      "Ecommerce",
-      "UX Research",
-      "Global Commerce",
-      "Information Architecture"
-    ],
-    featured: true,
-    caseStudy: {
-      role: "UI/UX Designer",
-      services: [
-        "Ecommerce Design",
-        "UX Research",
-        "Information Architecture",
-        "Shopify Design",
-        "Product Experience Design"
+      edgeCases: [
+        "Off-weekend relevance: Designed 'Pitstop' (culture & community) and 'Reader' (long-form stories) so the app stays rewarding during two-week gaps between Grands Prix.",
+        "Spoiler & preference control: Onboarding lets fans anchor favorite teams/series upfront so the home feed surfaces relevant categories immediately.",
       ],
-      timeline: "Client Project · 2024",
-      liveUrl: "https://supertuffmenus.com/",
-      intro:
-        "SuperTuff Menues is a UK-based printing company specializing in durable, washable, and long-lasting menus for restaurants and hospitality businesses. The project focused on translating a highly technical manufacturing offering into a clear ecommerce experience that supports global customers throughout their purchasing journey.",
-      stats: [
-        { label: "Markets Served", value: "Global" },
-        { label: "Product Types", value: "Multiple" },
-        { label: "Currencies Supported", value: "Multi-Currency" }
+      highlightsSummary: [
+        { label: "Core Pillars", value: "Stream · Pitstop · Reader" },
+        { label: "Presentation Boards", value: "22" },
+        { label: "Status", value: "Independent Concept" },
       ],
       sections: [
-        {
-          id: "overview",
-          label: "Overview",
-          phase: "01",
-          heading: "Bringing a specialized printing business online",
-          body: [
-            "SuperTuff Menues operates within a niche segment of the print industry, providing durable and washable menus designed for long-term use in hospitality environments.",
-            "The challenge was creating an ecommerce experience that communicates the value of these premium products while making ordering simple for customers around the world."
-          ]
-        },
-        {
-          id: "problem-space",
-          label: "Problem Space",
-          phase: "02",
-          heading: "Technical products are difficult to explain",
-          body: [
-            "Unlike traditional ecommerce products, SuperTuff Menues offers products whose value comes from manufacturing processes, material quality, durability, and long-term cost savings.",
-            "Most customers are unfamiliar with printing technologies, making it difficult for them to understand why these products differ from standard printed menus."
-          ],
-          highlights: [
-            "Technical product education",
-            "Complex manufacturing terminology",
-            "Global customer base",
-            "Trust-building challenges"
-          ]
-        },
-        {
-          id: "research",
-          label: "Research",
-          phase: "03",
-          heading: "Understanding the industry before designing",
-          image: "/src/data/projects/supertuffmenues/03.png",
-          body: [
-            "Before designing the platform, extensive research was conducted to understand the printing industry, production techniques, material specifications, and the company's unique selling points.",
-            "This research phase helped transform technical manufacturing knowledge into user-friendly content and product experiences."
-          ]
-        },
-        {
-          id: "user-understanding",
-          label: "User Understanding",
-          phase: "04",
-          heading: "Designing for business owners, not printing experts",
-          body: [
-            "The primary users were restaurant owners, hospitality businesses, and purchasing decision-makers looking for reliable menu solutions.",
-            "These users care about durability, cleanliness, long-term value, and ease of ordering rather than the technical details behind production."
-          ]
-        },
-        {
-          id: "product-vision",
-          label: "Product Vision",
-          phase: "05",
-          heading: "Making specialized products easy to understand",
-          image: "/src/data/projects/supertuffmenues/05.png",
-          body: [
-            "The vision was to bridge the gap between complex manufacturing processes and simple purchasing decisions.",
-            "The ecommerce experience needed to educate users without overwhelming them, helping them understand product benefits while maintaining a smooth path to purchase."
-          ]
-        },
-        {
-          id: "information-architecture",
-          label: "Information Architecture",
-          phase: "06",
-          heading: "Structuring products around customer decisions",
-          body: [
-            "Product information was organized around customer priorities such as durability, washability, use cases, and ordering requirements.",
-            "This approach reduced the need for users to understand technical manufacturing terminology while still providing access to important details."
-          ]
-        },
-        {
-          id: "ecommerce-experience",
-          label: "Ecommerce Experience",
-          phase: "07",
-          image: "/src/data/projects/supertuffmenues/07.png",
-          heading: "Creating a frictionless purchasing journey",
-          body: [
-            "The shopping experience was designed to help users move seamlessly from product discovery to purchase.",
-            "Clear product pages, sample ordering options, simplified navigation, and structured information hierarchy helped reduce purchase friction."
-          ]
-        },
-        {
-          id: "global-commerce",
-          label: "Global Commerce",
-          phase: "08",
-          heading: "Designing for international customers",
-          image: "/src/data/projects/supertuffmenues/08.png",
-          body: [
-            "Since the business serves customers worldwide, the platform needed to accommodate multiple regions and purchasing behaviors.",
-            "Currency management, international ordering workflows, and globally accessible product information were integrated to support customers regardless of location."
-          ],
-          highlights: [
-            "Multi-Currency Support",
-            "Global Shipping",
-            "International Ordering",
-            "Localized Purchasing Experience"
-          ]
-        },
-        {
-          id: "key-decisions",
-          label: "Key Decisions",
-          phase: "09",
-          heading: "Turning complexity into clarity",
-          image: "/src/data/projects/supertuffmenues/09.png",
-          body: [
-            "Several design decisions focused on reducing cognitive load and simplifying product evaluation.",
-            "These included emphasizing product benefits over manufacturing details, supporting sample requests, and prioritizing trust-building throughout the purchasing journey."
-          ]
-        },
-        {
-          id: "shopify-implementation",
-          label: "Shopify Implementation",
-          phase: "10",
-          heading: "Balancing flexibility with scalability",
-          body: [
-            "The platform was built on Shopify to provide a reliable ecommerce foundation while supporting future business growth.",
-            "The implementation focused on creating a scalable storefront capable of managing products, orders, currencies, and international customers efficiently."
-          ]
-        },
-        {
-          id: "business-impact",
-          label: "Business Impact",
-          phase: "11",
-          heading: "Supporting product education and conversion",
-          body: [
-            "By simplifying technical information and improving product discoverability, the platform creates a clearer path between product understanding and purchase intent.",
-            "The experience helps communicate the unique value proposition of SuperTuff Menues while supporting customers throughout their buying journey."
-          ]
-        },
-        {
-          id: "future-opportunities",
-          label: "Future Opportunities",
-          phase: "12",
-          heading: "Expanding the digital commerce ecosystem",
-          body: [
-            "Future opportunities include product customization tools, interactive material comparisons, order management portals, and enhanced international shopping experiences.",
-            "These additions would further strengthen the relationship between the company and its global customer base."
-          ]
-        },
-        {
-          id: "reflection",
-          label: "Reflection",
-          phase: "13",
-          heading: "Designing for industries outside technology",
-          body: [
-            "SuperTuff Menues reinforced the importance of understanding a business before designing for it.",
-            "The project demonstrated how research, domain knowledge, and thoughtful communication can transform complex products into experiences that customers can easily understand and trust."
-          ]
-        }
-      ]
+        { id: "intro", phase: "01", label: "Introduction", image: asset("Axlr8/1.jpg") },
+        { id: "hero", phase: "02", label: "Hero Showcase", image: asset("Axlr8/2.jpg") },
+        { id: "idea", phase: "03", label: "The Idea", image: asset("Axlr8/3.jpg") },
+        { id: "icon", phase: "04", label: "App Identity", image: asset("Axlr8/4.jpg") },
+        { id: "process", phase: "05", label: "Design Process", image: asset("Axlr8/5.jpg") },
+        { id: "personas", phase: "06", label: "Fan Perspectives", image: asset("Axlr8/6.jpg") },
+        { id: "onboarding", phase: "07", label: "Onboarding", image: asset("Axlr8/7.jpg") },
+        { id: "user-flow", phase: "08", label: "User Flow", image: asset("Axlr8/8.jpg") },
+        { id: "auth", phase: "09", label: "Authentication", image: asset("Axlr8/9.jpg") },
+        { id: "journey", phase: "10", label: "Customer Journey", image: asset("Axlr8/10.jpg") },
+        { id: "early", phase: "11", label: "Early Exploration", image: asset("Axlr8/11.jpg") },
+        { id: "prefs", phase: "12", label: "Preferences", image: asset("Axlr8/12.jpg") },
+        { id: "home", phase: "13", label: "Main Experience", image: asset("Axlr8/13.jpg") },
+        { id: "discovery", phase: "14", label: "Content Discovery", image: asset("Axlr8/14.jpg") },
+        { id: "brand", phase: "15", label: "Artwork & Branding", image: asset("Axlr8/15.jpg") },
+        { id: "pitstop", phase: "16", label: "Pitstop", image: asset("Axlr8/16.jpg") },
+        { id: "reader", phase: "17", label: "Reader", image: asset("Axlr8/17.jpg") },
+        { id: "system", phase: "18", label: "Design System", image: asset("Axlr8/18.jpg") },
+        { id: "graphics", phase: "19", label: "App Graphics", image: asset("Axlr8/19.jpg") },
+        { id: "profile", phase: "20", label: "Profile", image: asset("Axlr8/20.jpg") },
+        { id: "identity", phase: "21", label: "Identity in the World", image: asset("Axlr8/21.jpg") },
+        { id: "closing", phase: "22", label: "Closing Board", image: asset("Axlr8/22.jpg") },
+      ],
     },
   },
-  // Central Power
   {
     id: "central-power",
+    index: "05",
     title: "Central Power",
-    client: "Public Utility Service Platform",
-    description:
-      "Reimagining a state electricity board application by simplifying bill payments, service requests, and customer support into a more accessible digital experience.",
+    tagline: "Untangling everyday utility bills and outage reports.",
+    client: "Public Utility UX Redesign",
     year: "2024",
-    image: "/src/data/projects/centralpower/Hero-CP.png",
-    categories: [
-      "Design"
-    ],
-    tags: [
-      "Mobile App",
-      "UX Redesign",
-      "Government Services",
-      "Information Architecture",
-      "Customer Experience"
-    ],
-    featured: true,
+    isMostRecent: false,
+    narrativeAngle: "Usability-led",
+    narrativeHook: "Taking a frustrating monthly civic chore and making three core flows obvious.",
+    status: "Passion Redesign · 2024",
+    statusTone: "concept",
+    whyItsHere:
+      "Proof that good UX doesn't need flashy domains — fixing bill payment, service requests, and complaint tracking in a cluttered government utility app is where clarity counts most.",
+    exactRole: "Solo UX/UI Designer — audited high-friction journeys and redesigned 3 core flows.",
+    description:
+      "A focused UX redesign of a state electricity board app targeting the three tasks citizens actually open it for: paying bills, requesting services, and tracking complaints.",
+    image: asset("centralpower/Hero-CP.png"),
+    secondaryImages: [asset("centralpower/02.png"), asset("centralpower/03.png")],
+    accentColor: "#D97706",
+    categories: ["Mobile UX", "Product & Systems"],
+    tags: ["Civic UX", "UX Redesign", "Flow Simplification"],
+    featured: false,
     caseStudy: {
-      role: "UI/UX Designer",
-      services: [
-        "UX Redesign",
-        "Product Design",
-        "Information Architecture",
-        "UI Design"
-      ],
-      timeline: "Passion Project · 2024",
+      role: "Solo UX/UI Designer",
+      timeline: "Passion Redesign · 2024",
+      services: ["UX Audit", "Flow Redesign", "Information Architecture", "UI Design"],
       intro:
-        "Central Power is a redesign exploration of a state electricity board application. The project focuses on simplifying critical user journeys such as bill payments, service discovery, and complaint management by creating a more intuitive and user-centered experience.",
-      stats: [
-        { label: "Flows Redesigned", value: "3" },
-        { label: "Focus Area", value: "Usability" },
-        { label: "Project Type", value: "Redesign" }
+        "State electricity apps are used by millions every month, yet bury essential tasks under dense menus and cryptic labels. Instead of redesigning every obscure screen, I focused strictly on the three journeys people dread most: paying a bill, raising a service request, and tracking a power complaint.",
+      tldr: {
+        problem:
+          "Fragmented navigation and information overload made basic monthly bill payments and outage complaints needlessly stressful.",
+        researchAndShift:
+          "Audited everyday task paths and stripped non-essential clutter so bill due status, quick pay, and complaint status live right on the first fold.",
+        honestOutcome:
+          "Independent passion redesign exploration — focused on practical flow clarity and civic accessibility.",
+      },
+      rejectedIdeas: [
+        {
+          idea: "Full visual rebrand of every government menu item",
+          whyRejected:
+            "Citizens open a utility app to pay a bill or report an outage in 60 seconds, not to admire a redesign of 40 rarely used forms. Scoping down to 3 high-frequency flows kept the work sharp.",
+        },
+      ],
+      edgeCases: [
+        "Complaint tracking anxiety: Added clear ticket stages (Logged -> Assigned -> Crew En Route -> Resolved) so users aren't left guessing after submitting an outage.",
+      ],
+      highlightsSummary: [
+        { label: "Flows Redesigned", value: "3 Core" },
+        { label: "Focus", value: "Civic Usability" },
+        { label: "Type", value: "Passion Redesign" },
       ],
       sections: [
         {
-          id: "overview",
-          label: "Overview",
-          phase: "01",
-          heading: "Redesigning a utility service people rely on every month",
-          body: [
-            "Central Power is an electricity board application used for bill payments, service requests, account management, and customer support. While the platform provides access to essential services, the experience often feels overwhelming due to information-heavy layouts and fragmented navigation.",
-            "As a passion project, I focused on identifying high-impact usability issues and redesigning the journeys that users interact with most frequently."
-          ]
-        },
-
-        {
           id: "problems",
-          label: "Identifying Problems",
-          phase: "02",
-          heading: "Finding friction in everyday interactions",
-          image : "/src/data/projects/centralpower/02.png",
+          phase: "01",
+          label: "Identifying Friction",
+          heading: "Where everyday utility tasks break down",
+          image: asset("centralpower/02.png"),
           body: [
-            "Rather than redesigning the entire application, I focused on understanding where users would likely experience friction during their most common tasks.",
-            "Several opportunities emerged around bill payments, service discovery, and complaint management. These journeys contained unnecessary complexity, making simple tasks feel more difficult than they needed to be."
+            "Rather than boiling the ocean, I pinpointed friction across bill payment, service discovery, and complaint status tracking — the journeys citizens touch most frequently.",
           ],
           highlights: [
-            "Complex Navigation",
-            "Low Service Discoverability",
-            "Information Overload",
-            "Fragmented User Journeys"
-          ]
+            "Complex multi-level menus",
+            "Low service discoverability",
+            "Fragmented payment & ticket tracking",
+          ],
         },
-
         {
           id: "flows",
+          phase: "02",
           label: "Rethinking Flows",
+          heading: "Direct paths from intent to resolution",
+          image: asset("centralpower/03.png"),
+          body: [
+            "Restructured bill payment, service requests, and complaint tracking to remove redundant steps and surface status transparently.",
+          ],
+        },
+        {
+          id: "interface",
           phase: "03",
-          heading: "Simplifying the journeys that matter most",
-          image: "/src/data/projects/centralpower/03.png",
+          label: "Clarity in UI",
+          heading: "Readable hierarchy for every age group",
+          image: asset("centralpower/04.png"),
           body: [
-            "The redesign focused on three key experiences: bill payments, service requests, and complaint tracking. Each flow was restructured to reduce cognitive load and help users complete tasks more efficiently.",
-            "By prioritizing user intent and removing unnecessary steps, the redesigned journeys create a more direct path between action and outcome."
+            "Prioritized high-contrast typography, generous tap targets, and unmistakable confirmation feedback across every step.",
           ],
-          highlights: [
-            "Bill Payment Flow",
-            "Service Discovery Flow",
-            "Complaint Resolution Flow"
-          ]
         },
-
-        {
-          id: "decisions",
-          label: "Design Decisions",
-          phase: "04",
-          heading: "Designing around user intent",
-          image: "/src/data/projects/centralpower/04.png",
-          body: [
-            "Several design decisions shaped the final experience. Bill payments were prioritized on the home screen to support the platform's most common task. Services were reorganized around user goals rather than internal categories, making discovery easier.",
-            "Complaint tracking was redesigned to provide better visibility into request status, reducing uncertainty after submission and helping users understand what happens next."
-          ],
-          highlights: [
-            "Prioritized Bill Payments",
-            "Simplified Navigation",
-            "Improved Service Discovery",
-            "Transparent Complaint Tracking"
-          ]
-        },
-
-        {
-          id: "solution",
-          label: "Redesigned Experience",
-          phase: "05",
-          heading: "A cleaner and more focused utility experience",
-          body: [
-            "The final redesign introduces a clearer visual hierarchy, simplified navigation structure, and more accessible service flows. Critical actions are surfaced earlier, allowing users to accomplish tasks faster and with greater confidence.",
-            "The experience focuses on helping users complete essential actions rather than forcing them to navigate through unnecessary complexity."
-          ]
-        },
-
         {
           id: "reflection",
+          phase: "04",
           label: "Reflection",
-          phase: "06",
-          heading: "Small improvements can create meaningful impact",
-          image: "/src/data/projects/centralpower/06.png",
+          heading: "High-impact UX hides in unglamorous tools",
+          image: asset("centralpower/06.png"),
           body: [
-            "This project reinforced the importance of designing around user goals rather than organizational structures. Utility applications are rarely used for exploration; users arrive with a specific objective and expect to complete it quickly.",
-            "The redesign demonstrated how focusing on a handful of high-impact journeys can significantly improve the overall experience without requiring a complete platform overhaul."
-          ]
-        }
-      ]
+            "Civic utilities remind you that clarity, patience, and honest hierarchy beat decorative UI every single time.",
+          ],
+        },
+      ],
     },
   },
-  // // Comming
-  // {
-  //   id: "motion",
-  //   title: "Kinetic",
-  //   client: "Motion Studio",
-  //   description:
-  //     "A bold, motion-first identity and site for a creative studio that lives and breathes animation.",
-  //   year: "2023",
-  //   image: "/src/data/projects/motion.png",
-  //   categories: ["Development", "Branding"],
-  //   tags: ["WebGL", "Motion", "Identity"],
-  //   caseStudy: {
-  //     role: "Creative Technologist",
-  //     services: ["Brand Identity", "Motion", "WebGL"],
-  //     timeline: "8 weeks · 2023",
-  //     liveUrl: "https://example.com",
-  //     intro:
-  //       "Kinetic is a motion studio whose old site stood perfectly still. We built a bold, motion-first identity and website that lives and breathes the animation they're famous for.",
-  //     stats: [
-  //       { label: "Showreel plays", value: "+3.1x" },
-  //       { label: "Inbound briefs", value: "+48%" },
-  //       { label: "Avg. FPS", value: "60" },
-  //     ],
-  //     sections: [
-  //       {
-  //         id: "overview",
-  //         label: "Overview",
-  //         phase: "01",
-  //         heading: "A site that moves like they do",
-  //         body: [
-  //           "For a motion studio, a static portfolio is a contradiction. Kinetic's old site undersold their craft.",
-  //           "We made motion the medium and the message.",
-  //         ],
-  //       },
-  //       {
-  //         id: "challenge",
-  //         label: "The Challenge",
-  //         phase: "02",
-  //         heading: "Bold motion, never gimmicky",
-  //         body: [
-  //           "Animation for its own sake reads as noise. Every movement had to feel intentional and serve the work.",
-  //           "And it all had to run buttery-smooth on real devices, not just showreels.",
-  //         ],
-  //         highlights: [
-  //           "Purposeful, choreographed motion",
-  //           "Performance as a feature",
-  //           "Identity built for movement",
-  //         ],
-  //       },
-  //       {
-  //         id: "approach",
-  //         label: "Approach",
-  //         phase: "03",
-  //         heading: "Motion as identity",
-  //         body: [
-  //           "We designed the brand around how it moves — a kinetic logo and transitions that carry the studio's signature energy.",
-  //           "Each project reveal was choreographed to spotlight the work, not upstage it.",
-  //         ],
-  //       },
-  //       {
-  //         id: "craft",
-  //         label: "Craft & Build",
-  //         phase: "04",
-  //         heading: "WebGL at sixty frames",
-  //         body: [
-  //           "We built bespoke WebGL scenes tuned relentlessly for performance, holding a steady 60fps across devices.",
-  //           "Graceful fallbacks ensure the experience stays striking even where GPU power is limited.",
-  //         ],
-  //         highlights: [
-  //           "Custom WebGL pipeline",
-  //           "60fps on mid-range mobile",
-  //           "Reduced-motion friendly",
-  //         ],
-  //       },
-  //       {
-  //         id: "outcome",
-  //         label: "Outcome",
-  //         phase: "05",
-  //         heading: "A reel that sells itself",
-  //         body: [
-  //           "Showreel plays tripled and inbound briefs rose 48% as the site finally matched the quality of the studio's craft.",
-  //           "Kinetic now opens pitches by simply sharing their homepage.",
-  //         ],
-  //       },
-  //     ],
-  //   },
-  // },
-]
+];
